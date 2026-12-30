@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="sv" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axiom Risk &amp; Compliance — Internationell Riskanalys &amp; Totalförsvar</title>
+  <meta name="description" content="Faktabaserad riskanalys, OSINT due diligence, exportkontroll och företagsberedskap. 100 % skriftliga och självbärande beslutsunderlag." />
+
+  <!-- Google Fonts: IBM Plex Serif, Sans, Mono & Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#142130',
+            alabaster: '#F8F7F4',
+            paper: '#FFFFFF',
+            brass: '#9A7B4F',
+            ink: '#1F2429',
+            stone: '#5C646D',
+            hairline: '#E2E0DA',
+            tlGreenText: '#1E5631',
+            tlGreenBg: '#EAF3ED',
+            tlAmberText: '#8A5A00',
+            tlAmberBg: '#FDF5E6',
+            tlRedText: '#8B1E1E',
+            tlRedBg: '#FBEAEA'
+          },
+          fontFamily: {
+            serif: ['"IBM Plex Serif"', 'Georgia', 'serif'],
+            sans: ['"IBM Plex Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+            arabic: ['"IBM Plex Sans Arabic"', 'sans-serif']
+          },
+          borderRadius: {
+            DEFAULT: '2px',
+            sm: '2px',
+            md: '2px',
+            lg: '2px'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --font-heading: 'IBM Plex Serif', Georgia, serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="ar"] {
+      --font-heading: 'IBM Plex Sans Arabic', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    body {
+      background-color: #F8F7F4;
+      color: #1F2429;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .editorial-heading {
+      font-family: var(--font-heading);
+    }
+
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] .editorial-heading {
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .editorial-container {
+      max-width: 1040px;
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+
+    .section-spacing {
+      padding-block: 76px;
+    }
+
+    @media (min-width: 768px) {
+      .section-spacing {
+        padding-block: 92px;
+      }
+    }
+
+    /* Logical border utilities for seamless LTR/RTL mirroring */
+    .wordmark-bar {
+      border-inline-start: 2px solid #9A7B4F;
+      padding-inline-start: 0.75rem;
+    }
+
+    .accent-callout-amber {
+      border-inline-start: 3px solid #8A5A00;
+    }
+
+    .accent-callout-green {
+      border-inline-start: 3px solid #1E5631;
+    }
+
+    .accent-callout-red {
+      border-inline-start: 3px solid #8B1E1E;
+    }
+
+    .report-sheet {
+      box-shadow: 0 12px 32px -12px rgba(20, 33, 48, 0.12), 0 1px 3px rgba(20, 33, 48, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .report-sheet:hover {
+      transform: translateY(-2px);
+      border-color: #9A7B4F;
+      box-shadow: 0 18px 40px -12px rgba(20, 33, 48, 0.16), 0 2px 6px rgba(20, 33, 48, 0.08);
+    }
+
+    .lang-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background-color: #142130;
+      color: #FFFFFF;
+      border-color: #142130;
+    }
+
+    .pillar-tab[aria-selected="true"] {
+      background-color: #142130;
+      color: #FFFFFF;
+      border-color: #142130;
+    }
+
+    /* Custom scrollbar for modal */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: #F8F7F4;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #C8C4BA;
+    }
+
+    /* Print styling for A4 PDF export of sample report */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #reportModal, #reportModal * {
+        visibility: visible;
+      }
+      #reportModal {
+        position: static !important;
+        inset: auto !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #reportModalDialog {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-ink selection:bg-navy selection:text-paper">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 bg-alabaster/95 backdrop-blur-sm border-b border-hairline">
+    <div class="editorial-container py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Two-Line Typographic Wordmark -->
+      <a href="#" class="wordmark-bar inline-flex flex-col justify-center leading-none py-0.5 focus:outline-none">
+        <span class="font-sans font-semibold text-base sm:text-lg tracking-[0.14em] text-navy uppercase">AXIOM</span>
+        <span class="font-sans font-medium text-[10px] sm:text-[11px] tracking-[0.12em] text-stone uppercase mt-1">RISK &amp; COMPLIANCE</span>
+        <span id="headerArabicBrand" class="hidden font-arabic text-[11px] font-medium text-brass mt-1">أكسيوم للمخاطر والامتثال</span>
+      </a>
+
+      <!-- Center/Right Navigation + Language Switcher -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+        <nav aria-label="Huvudmeny" class="hidden md:flex items-center gap-5 text-sm font-medium">
+          <a href="#tjanster" data-i18n="navServices" class="text-ink hover:text-brass transition-colors">Tjänster</a>
+          <a href="#metodik" data-i18n="navMethodology" class="text-ink hover:text-brass transition-colors">Metodik</a>
+          <button type="button" data-open-report data-i18n="navSample" class="text-ink hover:text-brass transition-colors cursor-pointer">Exempelrapport</button>
+          <a href="#bestall" data-i18n="navOrder" class="text-navy border-b border-brass pb-0.5 hover:text-brass transition-colors">Beställ</a>
+        </nav>
+
+        <!-- Segmented Trilingual Switcher with Inline SVG Flags -->
+        <div role="group" aria-label="Språkval / Language / اللغة" class="inline-flex items-center border border-hairline bg-paper rounded overflow-hidden">
+          <!-- Swedish -->
+          <button
+            type="button"
+            data-lang="sv"
+            aria-pressed="true"
+            class="lang-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-alabaster border-e border-hairline cursor-pointer"
+          >
+            <svg class="w-4 h-3 shrink-0 rounded-[1px]" viewBox="0 0 16 10" aria-hidden="true">
+              <rect width="16" height="10" fill="#006AA7"/>
+              <rect x="5" width="2" height="10" fill="#FECC02"/>
+              <rect y="4" width="16" height="2" fill="#FECC02"/>
+            </svg>
+            <span class="hidden sm:inline">Svenska</span>
+            <span class="sm:hidden">SV</span>
+          </button>
+
+          <!-- English -->
+          <button
+            type="button"
+            data-lang="en"
+            aria-pressed="false"
+            class="lang-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-alabaster border-e border-hairline cursor-pointer"
+          >
+            <svg class="w-4 h-3 shrink-0 rounded-[1px]" viewBox="0 0 60 30" aria-hidden="true">
+              <clipPath id="uk-clip"><rect width="60" height="30"/></clipPath>
+              <g clip-path="url(#uk-clip)">
+                <rect width="60" height="30" fill="#012169"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
+                <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/>
+                <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/>
+              </g>
+            </svg>
+            <span class="hidden sm:inline">English</span>
+            <span class="sm:hidden">EN</span>
+          </button>
+
+          <!-- Arabic -->
+          <button
+            type="button"
+            data-lang="ar"
+            aria-pressed="false"
+            class="lang-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-arabic font-medium text-ink hover:bg-alabaster cursor-pointer"
+          >
+            <svg class="w-4 h-3 shrink-0 rounded-[1px]" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="12" fill="#006C35"/>
+              <path d="M3.5 4.2h11M4.2 5.6h9.6M5.2 7h7.6" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
+              <path d="M4.5 9.2h9M13.5 9.2l-1.2-0.7" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
+            </svg>
+            <span>العربية</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="border-b border-hairline py-14 md:py-20">
+      <div class="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 pt-1">
+          <p data-i18n="heroEyebrow" class="font-mono text-xs uppercase tracking-[0.08em] text-brass font-medium mb-4">
+            STOCKHOLM • NORDEN &amp; MENA
+          </p>
+          <h1 data-i18n="heroTitle" class="editorial-heading font-medium text-3xl sm:text-4xl lg:text-[40px] leading-[1.2] text-navy mb-5">
+            Faktabaserad riskanalys, motpartsgranskning och företagsberedskap.
+          </h1>
+          <p data-i18n="heroSubtitle" class="text-base sm:text-[17px] leading-[1.7] text-ink/90 mb-8 max-w-2xl">
+            Vi levererar källbelagda beslutsunderlag för svenska och internationella verksamheter – från OSINT due diligence och exportkontroll i Mellanöstern och närområdet till operativ totalförsvarsberedskap i Sverige. 100 % skriftliga, självbärande leveranser utan tidskrävande möten.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 mb-8">
+            <a
+              href="#bestall"
+              data-i18n="heroCtaPrimary"
+              class="inline-flex items-center justify-center bg-navy text-paper hover:bg-navy/90 border border-navy font-medium text-sm px-5 py-3 rounded transition-colors"
+            >
+              Beställ uppdrag
+            </a>
+            <button
+              type="button"
+              data-open-report
+              data-i18n="heroCtaSecondary"
+              class="inline-flex items-center justify-center bg-paper text-navy hover:border-brass border border-hairline font-medium text-sm px-5 py-3 rounded transition-colors cursor-pointer"
+            >
+              Granska exempelrapport
+            </button>
+          </div>
+
+          <!-- Key Facts Strip -->
+          <div class="border-t border-hairline pt-5 grid grid-cols-3 gap-4 text-xs">
+            <div>
+              <span data-i18n="heroFact1Label" class="block font-mono text-stone uppercase mb-0.5">Arbetsmodell</span>
+              <span data-i18n="heroFact1Val" class="font-medium text-navy">100 % asynkron</span>
+            </div>
+            <div>
+              <span data-i18n="heroFact2Label" class="block font-mono text-stone uppercase mb-0.5">Leverans</span>
+              <span data-i18n="heroFact2Val" class="font-medium text-navy">Självbärande PDF</span>
+            </div>
+            <div>
+              <span data-i18n="heroFact3Label" class="block font-mono text-stone uppercase mb-0.5">Bekräftelse</span>
+              <span data-i18n="heroFact3Val" class="font-medium text-navy">Inom 24 timmar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Document Preview Card (Page 1 of DD-2026-041) -->
+        <div class="lg:col-span-5">
+          <div
+            role="button"
+            tabindex="0"
+            data-open-report
+            class="report-sheet bg-paper border border-hairline rounded overflow-hidden cursor-pointer select-none"
+          >
+            <div class="h-[3px] w-full bg-brass"></div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-start justify-between gap-2 border-b border-hairline pb-4 mb-4">
+                <div>
+                  <p class="font-sans font-semibold text-[11px] tracking-[0.14em] text-navy uppercase">AXIOM RISK &amp; COMPLIANCE</p>
+                  <p data-i18n="previewRef" class="font-mono text-[10px] text-stone mt-1">DD-2026-041 // NIVÅ 1 SCREENING</p>
+                </div>
+                <span data-i18n="previewBadge" class="font-mono text-[10px] uppercase tracking-wider text-stone border border-hairline px-2 py-0.5 rounded">
+                  Exempel
+                </span>
+              </div>
+
+              <div class="mb-4">
+                <p data-i18n="previewTargetLabel" class="font-mono text-[10px] uppercase tracking-wider text-stone mb-1">Granskat objekt</p>
+                <h2 class="font-serif font-semibold text-base text-navy leading-snug">
+                  Al-Mada Precision Trading FZCO
+                </h2>
+                <p dir="rtl" lang="ar" class="font-arabic text-sm text-stone mt-0.5">
+                  المدى للتجارة الدقيقة م.م.ح
+                </p>
+                <p data-i18n="previewJurisdiction" class="font-mono text-[11px] text-stone mt-2 pt-2 border-t border-hairline/70">
+                  Jurisdiktion: JAFZA, Dubai, FAE
+                </p>
+              </div>
+
+              <div class="bg-tlAmberBg accent-callout-amber px-3.5 py-2.5 mb-4 rounded">
+                <p data-i18n="previewVerdictTitle" class="font-mono text-[11px] font-medium text-tlAmberText tracking-wide">
+                  SAMLAD BEDÖMNING: GUL (FÖRHÖJD RISK)
+                </p>
+                <p data-i18n="previewVerdictText" class="text-[11.5px] text-ink/90 mt-1 leading-relaxed">
+                  Aktiv licens utan direkta sanktionsträffar, men tre varningssignaler kring historisk partner, lokal tvist och frizonsflöden.
+                </p>
+              </div>
+
+              <div class="space-y-2.5 border-t border-hairline pt-3.5 mb-5">
+                <div class="flex items-start gap-2 text-[12px] leading-snug">
+                  <span data-i18n="badgeAmber" class="font-mono text-[10px] font-medium text-tlAmberText bg-tlAmberBg px-1.5 py-0.5 rounded shrink-0 mt-0.5">GUL</span>
+                  <span data-i18n="previewFinding1" class="text-ink/90">Raderad partnerreferens (2026) till bolag under EU-restriktioner.</span>
+                </div>
+                <div class="flex items-start gap-2 text-[12px] leading-snug">
+                  <span data-i18n="badgeAmber" class="font-mono text-[10px] font-medium text-tlAmberText bg-tlAmberBg px-1.5 py-0.5 rounded shrink-0 mt-0.5">GUL</span>
+                  <span data-i18n="previewFinding2" class="text-ink/90">Civilrättslig tulltvist identifierad i lokala arkiv på originalspråk.</span>
+                </div>
+              </div>
+
+              <div class="border-t border-hairline pt-3 flex items-center justify-between text-xs">
+                <span data-i18n="previewSources" class="font-mono text-[10px] text-stone">7 källor arkiverade</span>
+                <span data-i18n="previewOpenCta" class="font-medium text-navy hover:text-brass">
+                  Öppna fullständig rapport &rarr;
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Pillar Overview & Value Proposition -->
+    <section id="affarsben" class="section-spacing border-b border-hairline">
+      <div class="editorial-container">
+        <div class="max-w-2xl mb-12">
+          <p data-i18n="pillarsEyebrow" class="font-mono text-xs uppercase tracking-[0.08em] text-brass font-medium mb-3">
+            TVÅ AFFÄRSBEN — EN SAMMANHÅLLEN SÄKERHETSANALYS
+          </p>
+          <h2 data-i18n="pillarsTitle" class="editorial-heading font-medium text-2xl sm:text-3xl text-navy leading-tight mb-4">
+            Globala risker och nationell beredskap hänger ihop.
+          </h2>
+          <p data-i18n="pillarsDesc" class="text-base leading-[1.7] text-ink/90">
+            Geopolitiska störningar i leveranskedjor, skärpta sanktionskrav och inre hot påverkar direkt företagets leveransförmåga på hemmaplan. Axiom förenar regional underrättelseanalys med konkret svensk kontinuitets- och totalförsvarsplanering.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Pillar 1 Card -->
+          <article class="bg-paper border border-hairline border-t-2 border-t-brass rounded p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p data-i18n="p1Label" class="font-mono text-xs text-brass uppercase mb-2.5">Ben 01 // Mellanöstern &amp; närområdet</p>
+              <h3 data-i18n="p1Title" class="editorial-heading font-medium text-xl text-navy mb-3">
+                Internationell Risk &amp; Compliance
+              </h3>
+              <p data-i18n="p1Desc" class="text-sm leading-[1.7] text-ink/85 mb-6">
+                Standardiserade västerländska databaser skapar en blind fläck vid affärer i Mellanöstern och angränsande regioner. Vi genomför direkt källinhämtning i regionala primärkällor på originalspråk för att kartlägga sanktionsrisker, ägarstrukturer och geopolitisk exponering.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-jump-pillar="pillar1"
+              data-i18n="p1Cta"
+              class="self-start font-medium text-sm text-navy hover:text-brass transition-colors cursor-pointer"
+            >
+              Se paket för Ben 1 &rarr;
+            </button>
+          </article>
+
+          <!-- Pillar 2 Card -->
+          <article class="bg-paper border border-hairline border-t-2 border-t-brass rounded p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p data-i18n="p2Label" class="font-mono text-xs text-brass uppercase mb-2.5">Ben 02 // Sverige</p>
+              <h3 data-i18n="p2Title" class="editorial-heading font-medium text-xl text-navy mb-3">
+                Totalförsvar &amp; Företagsberedskap
+              </h3>
+              <p data-i18n="p2Desc" class="text-sm leading-[1.7] text-ink/85 mb-6">
+                Beredskapsplanering är idag en fråga om långsiktig konkurrenskraft och avtalsefterlevnad. Vi omsätter ramverk från Myndigheten för civilt försvar (MCF), Försvarsmaktens sju typscenarier, krigsplacering samt NIS 2 och CER 2027 i konkreta, skriftliga styrdokument.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-jump-pillar="pillar2"
+              data-i18n="p2Cta"
+              class="self-start font-medium text-sm text-navy hover:text-brass transition-colors cursor-pointer"
+            >
+              Se paket för Ben 2 &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Pricing Section with Pillar Tabs -->
+    <section id="tjanster" class="section-spacing border-b border-hairline">
+      <div class="editorial-container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p data-i18n="servicesEyebrow" class="font-mono text-xs uppercase tracking-[0.08em] text-brass font-medium mb-3">
+              TJÄNSTER &amp; PRISSÄTTNING
+            </p>
+            <h2 data-i18n="servicesTitle" class="editorial-heading font-medium text-2xl sm:text-3xl text-navy leading-tight">
+              Paketerade, 100 % skriftliga beslutsunderlag.
+            </h2>
+          </div>
+
+          <!-- Pillar Filter Tabs -->
+          <div role="tablist" aria-label="Filtrera affärsben" class="inline-flex flex-wrap border border-hairline bg-paper rounded overflow-hidden self-start md:self-auto">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="tabAll" class="pillar-tab px-3.5 py-2 text-xs font-medium text-ink border-e border-hairline cursor-pointer">
+              Alla tjänster
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="pillar1" data-i18n="tabP1" class="pillar-tab px-3.5 py-2 text-xs font-medium text-ink border-e border-hairline cursor-pointer">
+              Ben 1: Internationell Risk
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="pillar2" data-i18n="tabP2" class="pillar-tab px-3.5 py-2 text-xs font-medium text-ink cursor-pointer">
+              Ben 2: Totalförsvar
+            </button>
+          </div>
+        </div>
+
+        <!-- Pillar 1 Group -->
+        <div id="pillar1Group" class="mb-12">
+          <div class="flex items-center justify-between border-b border-hairline pb-3 mb-6">
+            <h3 data-i18n="p1GroupHeading" class="editorial-heading font-medium text-lg text-navy">
+              Ben 1: Internationell Risk &amp; Compliance (Mellanöstern &amp; närområdet)
+            </h3>
+            <span class="font-mono text-xs text-stone hidden sm:inline">01 — 03</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Pkg 1: OSINT Due Diligence -->
+            <div class="bg-paper border border-hairline rounded p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+                  <span class="font-mono text-xs text-brass uppercase">OSINT</span>
+                  <span data-i18n="pkg1Time" class="font-mono text-xs text-stone">3–7 arbetsdagar</span>
+                </div>
+                <h4 data-i18n="pkg1Title" class="editorial-heading font-medium text-lg text-navy mb-2.5">OSINT Due Diligence</h4>
+                <p data-i18n="pkg1Desc" class="text-sm leading-[1.65] text-ink/85 mb-5">
+                  Motpartsgranskning av distributörer och partners i Mellanöstern och närområdet via sanktionslistor, register och regionala primärkällor på originalspråk.
+                </p>
+                <div class="bg-alabaster border border-hairline rounded p-3.5 mb-5 space-y-2.5 text-xs">
+                  <div class="flex items-baseline justify-between gap-2 border-b border-hairline pb-2">
+                    <div>
+                      <span data-i18n="pkg1L1" class="block font-medium text-navy">Nivå 1 — Snabbscreening</span>
+                      <span data-i18n="pkg1L1Sub" class="font-mono text-[11px] text-stone">4–6 sidor PDF • 3–5 dagar</span>
+                    </div>
+                    <span class="font-mono font-medium text-navy shrink-0">9 500 kr</span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span data-i18n="pkg1L2" class="block font-medium text-navy">Nivå 2 — Fördjupad analys</span>
+                      <span data-i18n="pkg1L2Sub" class="font-mono text-[11px] text-stone">12–15 sidor PDF • 5–7 dagar</span>
+                    </div>
+                    <span class="font-mono font-medium text-navy shrink-0">19 500 kr</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline flex flex-col gap-1.5">
+                <button type="button" data-select-pkg="osint_l1" data-select-pillar="pillar1" data-i18n="pkg1BtnL1" class="text-start font-medium text-sm text-navy hover:text-brass py-1 transition-colors cursor-pointer">
+                  Välj Nivå 1 &rarr;
+                </button>
+                <button type="button" data-select-pkg="osint_l2" data-select-pillar="pillar1" data-i18n="pkg1BtnL2" class="text-start font-medium text-xs text-stone hover:text-navy py-1 transition-colors cursor-pointer">
+                  Välj Nivå 2 &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Pkg 2: Export- & Sanktionskontroll -->
+            <div class="bg-paper border border-hairline rounded p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+                  <span class="font-mono text-xs text-brass uppercase">COMPLIANCE</span>
+                  <span data-i18n="pkg2Time" class="font-mono text-xs text-stone">2 veckor</span>
+                </div>
+                <h4 data-i18n="pkg2Title" class="editorial-heading font-medium text-lg text-navy mb-2.5">Export- &amp; Sanktionskontroll</h4>
+                <p data-i18n="pkg2Desc" class="text-sm leading-[1.65] text-ink/85 mb-5">
+                  Skräddarsydd exportkontrollpolicy, KYC-screeningchecklista samt en tvåsidig skriftlig lathund för sälj och inköp om frizoner och omdirigeringsrisker.
+                </p>
+                <div class="bg-alabaster border border-hairline rounded p-3.5 mb-5 text-xs">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span data-i18n="pkg2PriceLabel" class="block font-medium text-navy">Skriftligt ramverk</span>
+                      <span data-i18n="pkg2PriceSub" class="font-mono text-[11px] text-stone">Fast projektpris</span>
+                    </div>
+                    <span class="font-mono font-medium text-navy shrink-0">15 000–24 000 kr</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline">
+                <button type="button" data-select-pkg="export_ctrl" data-select-pillar="pillar1" data-i18n="selectPkgBtn" class="text-start font-medium text-sm text-navy hover:text-brass py-1 transition-colors cursor-pointer">
+                  Välj paket &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Pkg 3: MENA Risk Retainer -->
+            <div class="bg-paper border border-hairline rounded p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+                  <span class="font-mono text-xs text-brass uppercase">RETAINER</span>
+                  <span data-i18n="pkg3Time" class="font-mono text-xs text-stone">6 mån bindning</span>
+                </div>
+                <h4 data-i18n="pkg3Title" class="editorial-heading font-medium text-lg text-navy mb-2.5">MENA Risk Retainer</h4>
+                <p data-i18n="pkg3Desc" class="text-sm leading-[1.65] text-ink/85 mb-5">
+                  Månatlig branschspecifik lägesrapport (3–4 sidor), skriftlig kvartalsvis scenarieutblick samt upp till två akuta skriftliga flash-alerts per kvartal.
+                </p>
+                <div class="bg-alabaster border border-hairline rounded p-3.5 mb-5 text-xs">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span data-i18n="pkg3PriceLabel" class="block font-medium text-navy">Löpande bevakning</span>
+                      <span data-i18n="pkg3PriceSub" class="font-mono text-[11px] text-stone">Månadsabonnemang</span>
+                    </div>
+                    <span class="font-mono font-medium text-navy shrink-0">10 000–15 000 kr/mån</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline">
+                <button type="button" data-select-pkg="mena_retainer" data-select-pillar="pillar1" data-i18n="selectPkgBtn" class="text-start font-medium text-sm text-navy hover:text-brass py-1 transition-colors cursor-pointer">
+                  Välj paket &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 2 Group -->
+        <div id="pillar2Group">
+          <div class="flex items-center justify-between border-b border-hairline pb-3 mb-6">
+            <h3 data-i18n="p2GroupHeading" class="editorial-heading font-medium text-lg text-navy">
+              Ben 2: Totalförsvar &amp; Företagsberedskap (Sverige)
+            </h3>
+            <span class="font-mono text-xs text-stone hidden sm:inline">A — C</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Pkg A: Beredskaps- & Sårbarhetsinventering -->
+            <div class="bg-paper border border-hairline rounded p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+                  <span class="font-mono text-xs text-brass uppercase">PAKET A</span>
+                  <span data-i18n="pkgATime" class="font-mono text-xs text-stone">2 veckor</span>
+                </div>
+                <h4 data-i18n="pkgATitle" class="editorial-heading font-medium text-lg text-navy mb-2.5">Beredskaps- &amp; Sårbarhetsinventering</h4>
+                <p data-i18n="pkgADesc" class="text-sm leading-[1.65] text-ink/85 mb-5">
+                  Avtals- och beroendekarta, personal- och krigsplaceringsmatris, kontaktkarta mot MCF och sektorsmyndigheter samt checklista mot kriminell ekonomi.
+                </p>
+                <div class="bg-alabaster border border-hairline rounded p-3.5 mb-5 text-xs">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span data-i18n="pkgAPriceLabel" class="block font-medium text-navy">Skriftlig inventering</span>
+                      <span data-i18n="pkgAPriceSub" class="font-mono text-[11px] text-stone">Fast projektpris</span>
+                    </div>
+                    <span class="font-mono font-medium text-navy shrink-0">16 000–24 000 kr</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline">
+                <button type="button" data-select-pkg="pkg_a" data-select-pillar="pillar2" data-i18n="selectPkgBtn" class="text-start font-medium text-sm text-navy hover:text-brass py-1 transition-colors cursor-pointer">
+                  Välj paket &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Pkg B: Kontinuitet & Stresstest-i-en-låda -->
+            <div class="bg-paper border border-hairline rounded p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+                  <span class="font-mono text-xs text-brass uppercase">PAKET B</span>
+                  <span data-i18n="pkgBTime" class="font-mono text-xs text-stone">2–3 veckor</span>
+                </div>
+                <h4 data-i18n="pkgBTitle" class="editorial-heading font-medium text-lg text-navy mb-2.5">Kontinuitet &amp; Stresstest-i-en-låda</h4>
+                <p data-i18n="pkgBDesc" class="text-sm leading-[1.65] text-ink/85 mb-5">
+                  Tre utskrivbara åtgärdskort (el, IT, vatten) utifrån MCF:s riktlinjer samt ett självkörande 60-minuters skrivbordsövningspaket byggt på Försvarsmaktens 7 typscenarier.
+                </p>
+                <div class="bg-alabaster border border-hairline rounded p-3.5 mb-5 text-xs">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span data-i18n="pkgBPriceLabel" class="block font-medium text-navy">Åtgärdskort &amp; övning</span>
+                      <span data-i18n="pkgBPriceSub" class="font-mono text-[11px] text-stone">Fast projektpris</span>
+                    </div>
+                    <span class="font-mono font-medium text-navy shrink-0">18 000–26 000 kr</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline">
+                <button type="button" data-select-pkg="pkg_b" data-select-pillar="pillar2" data-i18n="selectPkgBtn" class="text-start font-medium text-sm text-navy hover:text-brass py-1 transition-colors cursor-pointer">
+                  Välj paket &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Pkg C: Regulatorisk Gap-analys (CER 2027 & NIS 2) -->
+            <div class="bg-paper border border-hairline rounded p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+                  <span class="font-mono text-xs text-brass uppercase">PAKET C</span>
+                  <span data-i18n="pkgCTime" class="font-mono text-xs text-stone">1–2 veckor</span>
+                </div>
+                <h4 data-i18n="pkgCTitle" class="editorial-heading font-medium text-lg text-navy mb-2.5">Regulatorisk Gap-analys (CER &amp; NIS 2)</h4>
+                <p data-i18n="pkgCDesc" class="text-sm leading-[1.65] text-ink/85 mb-5">
+                  Skriftlig genomlysning av kravbild inför NIS 2 och kommande CER-direktivet (2027) kring fysisk säkerhet och personalsäkerhet, med prioriterad 12-månaders åtgärdsplan.
+                </p>
+                <div class="bg-alabaster border border-hairline rounded p-3.5 mb-5 text-xs">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span data-i18n="pkgCPriceLabel" class="block font-medium text-navy">Gap-analys &amp; plan</span>
+                      <span data-i18n="pkgCPriceSub" class="font-mono text-[11px] text-stone">Fast projektpris</span>
+                    </div>
+                    <span class="font-mono font-medium text-navy shrink-0">14 000–22 000 kr</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline">
+                <button type="button" data-select-pkg="pkg_c" data-select-pillar="pillar2" data-i18n="selectPkgBtn" class="text-start font-medium text-sm text-navy hover:text-brass py-1 transition-colors cursor-pointer">
+                  Välj paket &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicit Asynchronous & Add-on Note -->
+        <div class="mt-8 bg-paper border border-hairline rounded px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p data-i18n="pricingNote" class="text-xs sm:text-[13px] text-stone leading-relaxed">
+            Samtliga priser anges i SEK exkl. moms. Varje leverans är 100 % självbärande i skrift utan krav på möten eller utbildningar. Digital muntlig Q&amp;A (45 min) erbjuds enbart som separat tillval på begäran (3 500 kr).
+          </p>
+          <button type="button" data-open-report data-i18n="pricingSampleLink" class="font-mono text-xs text-navy hover:text-brass underline underline-offset-4 shrink-0 text-start cursor-pointer">
+            Granska exempelrapport &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asynchronous Methodology Section -->
+    <section id="metodik" class="section-spacing border-b border-hairline">
+      <div class="editorial-container">
+        <div class="max-w-2xl mb-12">
+          <p data-i18n="methEyebrow" class="font-mono text-xs uppercase tracking-[0.08em] text-brass font-medium mb-3">
+            ASYNKRON METODIK
+          </p>
+          <h2 data-i18n="methTitle" class="editorial-heading font-medium text-2xl sm:text-3xl text-navy leading-tight">
+            Från digital beställning till färdigt beslutsunderlag
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="border-t-2 border-navy pt-5">
+            <p data-i18n="m1Step" class="font-mono text-xs font-medium text-brass mb-2">01 // DIGITAL BESTÄLLNING</p>
+            <h3 data-i18n="m1Title" class="editorial-heading font-medium text-lg text-navy mb-2">Inga säljsamtal eller uppstartsmöten</h3>
+            <p data-i18n="m1Desc" class="text-sm leading-[1.7] text-ink/85">
+              Skicka in kort uppdragsunderlag via formuläret nedan. Skriftlig bekräftelse med fast pris och leveransdatum skickas inom 24 timmar.
+            </p>
+          </div>
+
+          <div class="border-t-2 border-navy pt-5">
+            <p data-i18n="m2Step" class="font-mono text-xs font-medium text-brass mb-2">02 // ANALYS &amp; KÄLLARKIVERING</p>
+            <h3 data-i18n="m2Title" class="editorial-heading font-medium text-lg text-navy mb-2">Primärkällor &amp; regulatoriska ramverk</h3>
+            <p data-i18n="m2Desc" class="text-sm leading-[1.7] text-ink/85">
+              Granskning mot regionala primärkällor på originalspråk, officiella register samt MCF- och EU-ramverk med kryptografisk tidsstämpling av samtliga källor.
+            </p>
+          </div>
+
+          <div class="border-t-2 border-navy pt-5">
+            <p data-i18n="m3Step" class="font-mono text-xs font-medium text-brass mb-2">03 // SJÄLVBÄRANDE LEVERANS</p>
+            <h3 data-i18n="m3Title" class="editorial-heading font-medium text-lg text-navy mb-2">Styrelseanpassad PDF i inkorgen</h3>
+            <p data-i18n="m3Desc" class="text-sm leading-[1.7] text-ink/85">
+              Färdig rapport med Executive Summary, trafikljus- eller åtgärdsmatris och verifierbar källbilaga levererad direkt till din e-post.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Asynchronous Order Form Section -->
+    <section id="bestall" class="section-spacing">
+      <div class="editorial-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Context -->
+          <div class="lg:col-span-4">
+            <p data-i18n="orderEyebrow" class="font-mono text-xs uppercase tracking-[0.08em] text-brass font-medium mb-3">
+              ASYNKRON BESTÄLLNING
+            </p>
+            <h2 data-i18n="orderTitle" class="editorial-heading font-medium text-2xl sm:text-3xl text-navy leading-tight mb-4">
+              Beställ uppdrag eller offert
+            </h2>
+            <p data-i18n="orderDesc" class="text-sm leading-[1.7] text-ink/85 mb-6">
+              Välj affärsben och paket nedan. Samtliga uppdrag hanteras skriftligt från beställning till slutleverans med uppdragsbekräftelse inom 24 timmar.
+            </p>
+            <div class="border-t border-hairline pt-5 space-y-2 text-xs text-stone">
+              <p data-i18n="orderConfTitle" class="font-mono text-navy uppercase">Sekretess &amp; GDPR</p>
+              <p data-i18n="orderConfDesc" class="leading-relaxed">
+                Alla förfrågningar behandlas strikt konfidentiellt. OSINT-uppdrag avser juridiska personer och öppna offentliga källor i enlighet med GDPR.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Form Surface -->
+          <div class="lg:col-span-8">
+            <div class="bg-paper border border-hairline rounded p-6 sm:p-8">
+              <form id="orderForm" class="space-y-5" novalidate>
+                <!-- Pillar & Package Selection -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="pillarSelect" data-i18n="lblPillar" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Affärsben *
+                    </label>
+                    <select id="pillarSelect" class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none">
+                      <option value="pillar1" data-i18n="optPillar1">Ben 1: Internationell Risk &amp; Compliance</option>
+                      <option value="pillar2" data-i18n="optPillar2">Ben 2: Totalförsvar &amp; Företagsberedskap</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="packageSelect" data-i18n="lblPackage" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Tjänstepaket *
+                    </label>
+                    <select id="packageSelect" class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none">
+                      <!-- Populated dynamically by JS -->
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Dynamic Fields: Pillar 1 -->
+                <div id="pillar1Fields" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="p1Target" data-i18n="lblP1Target" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Målbolag / Motpart *
+                    </label>
+                    <input type="text" id="p1Target" data-i18n-placeholder="phP1Target" placeholder="T.ex. Al-Mada Precision Trading FZCO" class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none" />
+                  </div>
+                  <div>
+                    <label for="p1Region" data-i18n="lblP1Region" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Land / Frizon *
+                    </label>
+                    <input type="text" id="p1Region" data-i18n-placeholder="phP1Region" placeholder="T.ex. Dubai JAFZA, Riyadh, Qatar" class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none" />
+                  </div>
+                </div>
+
+                <!-- Dynamic Fields: Pillar 2 -->
+                <div id="pillar2Fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="p2Industry" data-i18n="lblP2Industry" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Bransch &amp; Antal anställda *
+                    </label>
+                    <input type="text" id="p2Industry" data-i18n-placeholder="phP2Industry" placeholder="T.ex. Tillverkning / Logistik, ca 65 anställda" class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none" />
+                  </div>
+                  <div>
+                    <label for="p2Public" data-i18n="lblP2Public" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Avtal med offentlig sektor / samhällsviktig aktör?
+                    </label>
+                    <select id="p2Public" class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none">
+                      <option value="yes" data-i18n="optYes">Ja</option>
+                      <option value="no" data-i18n="optNo">Nej</option>
+                      <option value="unsure" data-i18n="optUnsure">Osäker / Indirekt underleverantör</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Standard Contact Fields -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  <div>
+                    <label for="clientName" data-i18n="lblName" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Ditt namn *
+                    </label>
+                    <input type="text" id="clientName" required class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none" />
+                  </div>
+                  <div>
+                    <label for="clientOrg" data-i18n="lblOrg" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Organisation *
+                    </label>
+                    <input type="text" id="clientOrg" required class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none" />
+                  </div>
+                  <div>
+                    <label for="clientEmail" data-i18n="lblEmail" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                      Arbetsmejl *
+                    </label>
+                    <input type="email" id="clientEmail" required class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contextNotes" data-i18n="lblNotes" class="block font-medium text-xs uppercase tracking-wider text-navy mb-2">
+                    Syfte, fokus eller kompletterande uppgifter
+                  </label>
+                  <textarea id="contextNotes" rows="3" data-i18n-placeholder="phNotes" placeholder="Beskriv kort planerad affärsrelation, prioriteringar (t.ex. MCF-scenarier, krigsplacering, CER/NIS 2) eller särskilda frågeställningar." class="w-full bg-alabaster border border-hairline focus:border-navy focus:bg-paper rounded px-3.5 py-2.5 text-sm text-ink outline-none"></textarea>
+                </div>
+
+                <!-- Checkboxes -->
+                <div class="space-y-2.5 pt-1">
+                  <label class="flex items-start gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="addonQna" class="mt-1 h-4 w-4 accent-navy rounded cursor-pointer" />
+                    <span data-i18n="lblAddon" class="text-xs sm:text-sm text-ink/90">
+                      Lägg till digital muntlig Q&amp;A, 45 min (+3 500 kr exkl. moms)
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="termsCheck" required class="mt-1 h-4 w-4 accent-navy rounded cursor-pointer" />
+                    <span data-i18n="lblTerms" class="text-xs text-stone">
+                      Jag bekräftar att förfrågan avser beslutsunderlag för juridisk person och godkänner konfidentiell hantering i enlighet med GDPR. *
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Validation Error -->
+                <div id="formError" class="hidden bg-tlRedBg accent-callout-red px-4 py-3 text-xs text-tlRedText rounded" role="alert"></div>
+
+                <div class="pt-3 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <span data-i18n="formFooterNote" class="font-mono text-[11px] text-stone">Exkl. moms // Faktura 30 dagar</span>
+                  <button type="submit" data-i18n="btnSubmit" class="bg-navy text-paper hover:bg-navy/90 border border-navy font-medium text-sm px-6 py-3 rounded transition-colors cursor-pointer">
+                    Skicka skriftlig beställning
+                  </button>
+                </div>
+              </form>
+
+              <!-- Confirmation Panel -->
+              <div id="orderConfirmation" class="hidden" aria-live="polite">
+                <div class="bg-tlGreenBg accent-callout-green px-4 py-3 mb-6 rounded">
+                  <p data-i18n="confBadge" class="font-mono text-xs font-medium text-tlGreenText uppercase tracking-wider">
+                    Skriftlig förfrågan registrerad
+                  </p>
+                </div>
+                <h3 class="editorial-heading font-medium text-2xl text-navy mb-2">
+                  <span data-i18n="confThanks">Tack,</span> <span id="confName"></span>.
+                </h3>
+                <p id="confMessage" class="text-sm leading-relaxed text-ink/90 mb-6"></p>
+
+                <div id="confSummaryBox" class="bg-alabaster border border-hairline rounded p-5 mb-6 space-y-2.5 text-xs sm:text-sm">
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-hairline pb-2">
+                    <span data-i18n="confRefLabel" class="font-mono text-stone uppercase">Ärendereferens</span>
+                    <span id="confRef" class="font-mono font-medium text-navy"></span>
+                  </div>
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-hairline pb-2">
+                    <span data-i18n="confPkgLabel" class="font-mono text-stone uppercase">Valt paket</span>
+                    <span id="confPkg" class="font-medium text-navy"></span>
+                  </div>
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-hairline pb-2">
+                    <span data-i18n="confScopeLabel" class="font-mono text-stone uppercase">Uppdragsfokus</span>
+                    <span id="confScope" class="text-ink"></span>
+                  </div>
+                  <div class="flex flex-wrap justify-between gap-2">
+                    <span data-i18n="confAddonLabel" class="font-mono text-stone uppercase">Tillval</span>
+                    <span id="confAddon" class="text-ink"></span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                  <button type="button" id="copySummaryBtn" data-i18n="btnCopySummary" class="bg-paper text-navy hover:border-brass border border-hairline font-medium text-xs px-4 py-2 rounded transition-colors cursor-pointer">
+                    Kopiera sammanfattning
+                  </button>
+                  <button type="button" id="resetOrderBtn" data-i18n="btnNewOrder" class="font-medium text-xs text-navy hover:text-brass underline underline-offset-4 cursor-pointer">
+                    Skicka ny förfrågan &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="border-t border-hairline bg-paper py-12">
+    <div class="editorial-container">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-hairline pb-8 mb-6">
+        <div class="wordmark-bar">
+          <p class="font-sans font-semibold text-sm tracking-[0.14em] text-navy uppercase">AXIOM RISK &amp; COMPLIANCE</p>
+          <p dir="rtl" lang="ar" class="font-arabic text-sm text-stone mt-1">أكسيوم للمخاطر والامتثال</p>
+        </div>
+        <div class="text-start sm:text-end">
+          <p data-i18n="footerLoc" class="font-mono text-xs text-navy">Stockholm, Sverige</p>
+          <p class="font-mono text-xs text-stone mt-1">advisory@axiomrisk.se</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <p data-i18n="footerLegal" class="text-xs text-stone leading-relaxed max-w-2xl">
+          Axiom Risk &amp; Compliance levererar skriftliga beslutsunderlag inom OSINT due diligence (B2B), exportkontroll och företagsberedskap. Samtlig hantering sker konfidentiellt i enlighet med GDPR och utgör ej juridiskt ombudskap.
+        </p>
+        <div class="flex items-center gap-4 text-xs font-mono text-stone shrink-0">
+          <button type="button" data-lang="sv" class="hover:text-navy cursor-pointer">SV</button>
+          <button type="button" data-lang="en" class="hover:text-navy cursor-pointer">EN</button>
+          <button type="button" data-lang="ar" class="hover:text-navy font-arabic cursor-pointer">العربية</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Interactive Sample Report Modal (DD-2026-041) -->
+  <div
+    id="reportModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalReportTitle"
+    class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-[2px] p-3 sm:p-6 overflow-y-auto modal-scroll"
+  >
+    <div id="reportModalDialog" class="bg-paper border border-hairline rounded max-w-[820px] mx-auto my-2 sm:my-6 shadow-2xl overflow-hidden">
+      <!-- Modal Action Bar -->
+      <div class="no-print sticky top-0 z-10 bg-alabaster border-b border-hairline px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <span data-i18n="modalBarTitle" class="font-mono text-xs font-medium text-navy">EXEMPELRAPPORT // DD-2026-041</span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="printReportBtn" data-i18n="btnPrint" class="bg-navy text-paper hover:bg-navy/90 border border-navy font-medium text-xs px-3.5 py-2 rounded transition-colors cursor-pointer">
+            Skriv ut / Spara som PDF
+          </button>
+          <button type="button" id="closeReportBtn" data-i18n="btnClose" class="bg-paper text-navy hover:border-brass border border-hairline font-medium text-xs px-3.5 py-2 rounded transition-colors cursor-pointer">
+            Stäng &times;
+          </button>
+        </div>
+      </div>
+
+      <div class="h-[3px] w-full bg-brass"></div>
+
+      <!-- Report Body (Rendered dynamically per active language) -->
+      <div id="reportModalBody" class="p-6 sm:p-10 md:p-12 text-ink"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         1. TRILINGUAL CONTENT DICTIONARY (SV, EN, AR)
+      ===================================================================== */
+      const I18N = {
+        sv: {
+          docTitle: 'Axiom Risk & Compliance — Internationell Riskanalys & Totalförsvar',
+          navServices: 'Tjänster',
+          navMethodology: 'Metodik',
+          navSample: 'Exempelrapport',
+          navOrder: 'Beställ',
+          heroEyebrow: 'STOCKHOLM • NORDEN & MENA',
+          heroTitle: 'Faktabaserad riskanalys, motpartsgranskning och företagsberedskap.',
+          heroSubtitle: 'Vi levererar källbelagda beslutsunderlag för svenska och internationella verksamheter – från OSINT due diligence och exportkontroll i Mellanöstern och närområdet till operativ totalförsvarsberedskap i Sverige. 100 % skriftliga, självbärande leveranser utan tidskrävande möten.',
+          heroCtaPrimary: 'Beställ uppdrag',
+          heroCtaSecondary: 'Granska exempelrapport',
+          heroFact1Label: 'Arbetsmodell',
+          heroFact1Val: '100 % asynkron',
+          heroFact2Label: 'Leverans',
+          heroFact2Val: 'Självbärande PDF',
+          heroFact3Label: 'Bekräftelse',
+          heroFact3Val: 'Inom 24 timmar',
+          previewRef: 'DD-2026-041 // NIVÅ 1 SCREENING',
+          previewBadge: 'Exempel',
+          previewTargetLabel: 'Granskat objekt',
+          previewJurisdiction: 'Jurisdiktion: JAFZA, Dubai, FAE',
+          previewVerdictTitle: 'SAMLAD BEDÖMNING: GUL (FÖRHÖJD RISK)',
+          previewVerdictText: 'Aktiv licens utan direkta sanktionsträffar, men tre varningssignaler kring historisk partner, lokal tvist och frizonsflöden.',
+          badgeAmber: 'GUL',
+          previewFinding1: 'Raderad partnerreferens (2026) till bolag under EU-restriktioner.',
+          previewFinding2: 'Civilrättslig tulltvist identifierad i lokala arkiv på originalspråk.',
+          previewSources: '7 källor arkiverade',
+          previewOpenCta: 'Öppna fullständig rapport →',
+          pillarsEyebrow: 'TVÅ AFFÄRSBEN — EN SAMMANHÅLLEN SÄKERHETSANALYS',
+          pillarsTitle: 'Globala risker och nationell beredskap hänger ihop.',
+          pillarsDesc: 'Geopolitiska störningar i leveranskedjor, skärpta sanktionskrav och inre hot påverkar direkt företagets leveransförmåga på hemmaplan. Axiom förenar regional underrättelseanalys med konkret svensk kontinuitets- och totalförsvarsplanering.',
+          p1Label: 'Ben 01 // Mellanöstern & närområdet',
+          p1Title: 'Internationell Risk & Compliance',
+          p1Desc: 'Standardiserade västerländska databaser skapar en blind fläck vid affärer i Mellanöstern och angränsande regioner. Vi genomför direkt källinhämtning i regionala primärkällor på originalspråk för att kartlägga sanktionsrisker, ägarstrukturer och geopolitisk exponering.',
+          p1Cta: 'Se paket för Ben 1 →',
+          p2Label: 'Ben 02 // Sverige',
+          p2Title: 'Totalförsvar & Företagsberedskap',
+          p2Desc: 'Beredskapsplanering är idag en fråga om långsiktig konkurrenskraft och avtalsefterlevnad. Vi omsätter ramverk från Myndigheten för civilt försvar (MCF), Försvarsmaktens sju typscenarier, krigsplacering samt NIS 2 och CER 2027 i konkreta, skriftliga styrdokument.',
+          p2Cta: 'Se paket för Ben 2 →',
+          servicesEyebrow: 'TJÄNSTER & PRISSÄTTNING',
+          servicesTitle: 'Paketerade, 100 % skriftliga beslutsunderlag.',
+          tabAll: 'Alla tjänster',
+          tabP1: 'Ben 1: Internationell Risk',
+          tabP2: 'Ben 2: Totalförsvar',
+          p1GroupHeading: 'Ben 1: Internationell Risk & Compliance (Mellanöstern & närområdet)',
+          p2GroupHeading: 'Ben 2: Totalförsvar & Företagsberedskap (Sverige)',
+          pkg1Time: '3–7 arbetsdagar',
+          pkg1Title: 'OSINT Due Diligence',
+          pkg1Desc: 'Motpartsgranskning av distributörer och partners i Mellanöstern och närområdet via sanktionslistor, register och regionala primärkällor på originalspråk.',
+          pkg1L1: 'Nivå 1 — Snabbscreening',
+          pkg1L1Sub: '4–6 sidor PDF • 3–5 dagar',
+          pkg1L2: 'Nivå 2 — Fördjupad analys',
+          pkg1L2Sub: '12–15 sidor PDF • 5–7 dagar',
+          pkg1BtnL1: 'Välj Nivå 1 →',
+          pkg1BtnL2: 'Välj Nivå 2 →',
+          pkg2Time: '2 veckor',
+          pkg2Title: 'Export- & Sanktionskontroll',
+          pkg2Desc: 'Skräddarsydd exportkontrollpolicy, KYC-screeningchecklista samt en tvåsidig skriftlig lathund för sälj och inköp om frizoner och omdirigeringsrisker.',
+          pkg2PriceLabel: 'Skriftligt ramverk',
+          pkg2PriceSub: 'Fast projektpris',
+          pkg3Time: '6 mån bindning',
+          pkg3Title: 'MENA Risk Retainer',
+          pkg3Desc: 'Månatlig branschspecifik lägesrapport (3–4 sidor), skriftlig kvartalsvis scenarieutblick samt upp till två akuta skriftliga flash-alerts per kvartal.',
+          pkg3PriceLabel: 'Löpande bevakning',
+          pkg3PriceSub: 'Månadsabonnemang',
+          pkgATime: '2 veckor',
+          pkgATitle: 'Beredskaps- & Sårbarhetsinventering',
+          pkgADesc: 'Avtals- och beroendekarta, personal- och krigsplaceringsmatris, kontaktkarta mot MCF och sektorsmyndigheter samt checklista mot kriminell ekonomi.',
+          pkgAPriceLabel: 'Skriftlig inventering',
+          pkgAPriceSub: 'Fast projektpris',
+          pkgBTime: '2–3 veckor',
+          pkgBTitle: 'Kontinuitet & Stresstest-i-en-låda',
+          pkgBDesc: 'Tre utskrivbara åtgärdskort (el, IT, vatten) utifrån MCF:s riktlinjer samt ett självkörande 60-minuters skrivbordsövningspaket byggt på Försvarsmaktens 7 typscenarier.',
+          pkgBPriceLabel: 'Åtgärdskort & övning',
+          pkgBPriceSub: 'Fast projektpris',
+          pkgCTime: '1–2 veckor',
+          pkgCTitle: 'Regulatorisk Gap-analys (CER & NIS 2)',
+          pkgCDesc: 'Skriftlig genomlysning av kravbild inför NIS 2 och kommande CER-direktivet (2027) kring fysisk säkerhet och personalsäkerhet, med prioriterad 12-månaders åtgärdsplan.',
+          pkgCPriceLabel: 'Gap-analys & plan',
+          pkgCPriceSub: 'Fast projektpris',
+          selectPkgBtn: 'Välj paket →',
+          pricingNote: 'Samtliga priser anges i SEK exkl. moms. Varje leverans är 100 % självbärande i skrift utan krav på möten eller utbildningar. Digital muntlig Q&A (45 min) erbjuds enbart som separat tillval på begäran (3 500 kr).',
+          pricingSampleLink: 'Granska exempelrapport →',
+          methEyebrow: 'ASYNKRON METODIK',
+          methTitle: 'Från digital beställning till färdigt beslutsunderlag',
+          m1Step: '01 // DIGITAL BESTÄLLNING',
+          m1Title: 'Inga säljsamtal eller uppstartsmöten',
+          m1Desc: 'Skicka in kort uppdragsunderlag via formuläret nedan. Skriftlig bekräftelse med fast pris och leveransdatum skickas inom 24 timmar.',
+          m2Step: '02 // ANALYS & KÄLLARKIVERING',
+          m2Title: 'Primärkällor & regulatoriska ramverk',
+          m2Desc: 'Granskning mot regionala primärkällor på originalspråk, officiella register samt MCF- och EU-ramverk med kryptografisk tidsstämpling av samtliga källor.',
+          m3Step: '03 // SJÄLVBÄRANDE LEVERANS',
+          m3Title: 'Styrelseanpassad PDF i inkorgen',
+          m3Desc: 'Färdig rapport med Executive Summary, trafikljus- eller åtgärdsmatris och verifierbar källbilaga levererad direkt till din e-post.',
+          orderEyebrow: 'ASYNKRON BESTÄLLNING',
+          orderTitle: 'Beställ uppdrag eller offert',
+          orderDesc: 'Välj affärsben och paket nedan. Samtliga uppdrag hanteras skriftligt från beställning till slutleverans med uppdragsbekräftelse inom 24 timmar.',
+          orderConfTitle: 'Sekretess & GDPR',
+          orderConfDesc: 'Alla förfrågningar behandlas strikt konfidentiellt. OSINT-uppdrag avser juridiska personer och öppna offentliga källor i enlighet med GDPR.',
+          lblPillar: 'Affärsben *',
+          optPillar1: 'Ben 1: Internationell Risk & Compliance',
+          optPillar2: 'Ben 2: Totalförsvar & Företagsberedskap',
+          lblPackage: 'Tjänstepaket *',
+          lblP1Target: 'Målbolag / Motpart *',
+          phP1Target: 'T.ex. Al-Mada Precision Trading FZCO',
+          lblP1Region: 'Land / Frizon *',
+          phP1Region: 'T.ex. Dubai JAFZA, Riyadh, Qatar',
+          lblP2Industry: 'Bransch & Antal anställda *',
+          phP2Industry: 'T.ex. Tillverkning / Logistik, ca 65 anställda',
+          lblP2Public: 'Avtal med offentlig sektor / samhällsviktig aktör?',
+          optYes: 'Ja',
+          optNo: 'Nej',
+          optUnsure: 'Osäker / Indirekt underleverantör',
+          lblName: 'Ditt namn *',
+          lblOrg: 'Organisation *',
+          lblEmail: 'Arbetsmejl *',
+          lblNotes: 'Syfte, fokus eller kompletterande uppgifter',
+          phNotes: 'Beskriv kort planerad affärsrelation, prioriteringar (t.ex. MCF-scenarier, krigsplacering, CER/NIS 2) eller särskilda frågeställningar.',
+          lblAddon: 'Lägg till digital muntlig Q&A, 45 min (+3 500 kr exkl. moms)',
+          lblTerms: 'Jag bekräftar att förfrågan avser beslutsunderlag för juridisk person och godkänner konfidentiell hantering i enlighet med GDPR. *',
+          formFooterNote: 'Exkl. moms // Faktura 30 dagar',
+          btnSubmit: 'Skicka skriftlig beställning',
+          errValidation: 'Vänligen fyll i samtliga obligatoriska fält (*), ange en giltig e-postadress och godkänn villkoren.',
+          confBadge: 'Skriftlig förfrågan registrerad',
+          confThanks: 'Tack,',
+          confMsgPrefix: 'Ditt uppdragsunderlag har tagits emot. Skriftlig uppdragsbekräftelse med fast pris och beräknat leveransdatum skickas till',
+          confMsgSuffix: 'inom 24 timmar.',
+          confRefLabel: 'Ärendereferens',
+          confPkgLabel: 'Valt paket',
+          confScopeLabel: 'Uppdragsfokus',
+          confAddonLabel: 'Tillval',
+          addonYesText: 'Digital muntlig Q&A, 45 min (+3 500 kr)',
+          addonNoText: 'Endast skriftlig rapportleverans',
+          btnCopySummary: 'Kopiera sammanfattning',
+          btnCopied: 'Kopierad!',
+          btnNewOrder: 'Skicka ny förfrågan →',
+          footerLoc: 'Stockholm, Sverige',
+          footerLegal: 'Axiom Risk & Compliance levererar skriftliga beslutsunderlag inom OSINT due diligence (B2B), exportkontroll och företagsberedskap. Samtlig hantering sker konfidentiellt i enlighet med GDPR och utgör ej juridiskt ombudskap.',
+          modalBarTitle: 'EXEMPELRAPPORT // DD-2026-041',
+          btnPrint: 'Skriv ut / Spara som PDF',
+          btnClose: 'Stäng ×',
+          packages: {
+            pillar1: [
+              { id: 'osint_l1', label: 'OSINT Due Diligence – Nivå 1 (9 500 kr)' },
+              { id: 'osint_l2', label: 'OSINT Due Diligence – Nivå 2 (19 500 kr)' },
+              { id: 'export_ctrl', label: 'Export- & Sanktionskontroll (15 000–24 000 kr)' },
+              { id: 'mena_retainer', label: 'MENA Risk Retainer (10 000–15 000 kr/mån)' }
+            ],
+            pillar2: [
+              { id: 'pkg_a', label: 'Paket A: Beredskaps- & Sårbarhetsinventering (16 000–24 000 kr)' },
+              { id: 'pkg_b', label: 'Paket B: Kontinuitet & Stresstest-i-en-låda (18 000–26 000 kr)' },
+              { id: 'pkg_c', label: 'Paket C: Regulatorisk Gap-analys CER & NIS 2 (14 000–22 000 kr)' }
+            ]
+          }
+        },
+        en: {
+          docTitle: 'Axiom Risk & Compliance — International Risk Advisory & Corporate Preparedness',
+          navServices: 'Services',
+          navMethodology: 'Methodology',
+          navSample: 'Sample Report',
+          navOrder: 'Commission',
+          heroEyebrow: 'STOCKHOLM • NORDICS & MENA',
+          heroTitle: 'Fact-based risk analysis, counterparty due diligence, and corporate preparedness.',
+          heroSubtitle: 'We deliver source-verified decision intelligence for Nordic and international organizations—spanning OSINT due diligence and export control across the Middle East and surrounding regions, alongside Swedish total defence preparedness. 100% written, self-contained deliverables with zero mandatory meetings.',
+          heroCtaPrimary: 'Commission Assignment',
+          heroCtaSecondary: 'View Sample Report',
+          heroFact1Label: 'Operating Model',
+          heroFact1Val: '100% Asynchronous',
+          heroFact2Label: 'Deliverable',
+          heroFact2Val: 'Self-Contained PDF',
+          heroFact3Label: 'Confirmation',
+          heroFact3Val: 'Within 24 Hours',
+          previewRef: 'DD-2026-041 // LEVEL 1 SCREENING',
+          previewBadge: 'Sample',
+          previewTargetLabel: 'Target Entity',
+          previewJurisdiction: 'Jurisdiction: JAFZA, Dubai, UAE',
+          previewVerdictTitle: 'OVERALL VERDICT: AMBER (ELEVATED RISK)',
+          previewVerdictText: 'Active license with no direct sanctions hits, but three red flags regarding a historical partner, local litigation, and free-zone transshipment.',
+          badgeAmber: 'AMBER',
+          previewFinding1: 'Removed partner reference (2026) to an entity under EU export restrictions.',
+          previewFinding2: 'Civil customs dispute identified in regional original-language archives.',
+          previewSources: '7 sources archived',
+          previewOpenCta: 'Open full sample report →',
+          pillarsEyebrow: 'TWO BUSINESS PILLARS — ONE UNIFIED SECURITY ANALYSIS',
+          pillarsTitle: 'Global supply-chain risks and domestic resilience are inseparable.',
+          pillarsDesc: 'Geopolitical disruptions, tightened sanctions regimes, and internal threats directly impact operational continuity at home. Axiom unites regional intelligence analysis with structured Swedish corporate preparedness and total defence frameworks.',
+          p1Label: 'Pillar 01 // Middle East & Surrounding Regions',
+          p1Title: 'International Risk & Compliance',
+          p1Desc: 'Standard Western databases leave a critical blind spot in the Middle East and surrounding regions. We conduct direct retrieval from regional primary sources in their original languages to map sanctions exposure, ownership chains, and geopolitical risks.',
+          p1Cta: 'View Pillar 1 Packages →',
+          p2Label: 'Pillar 02 // Sweden',
+          p2Title: 'Total Defence & Corporate Preparedness',
+          p2Desc: 'Preparedness planning is a core driver of long-term competitiveness and public-sector contract compliance. We translate frameworks from the Swedish Civil Defence Agency (MCF), the Armed Forces’ 7 reference scenarios, war-placement rules, NIS 2, and CER 2027 into concise written governance tools.',
+          p2Cta: 'View Pillar 2 Packages →',
+          servicesEyebrow: 'SERVICES & PRICING',
+          servicesTitle: 'Fixed-scope, 100% written decision packages.',
+          tabAll: 'All Services',
+          tabP1: 'Pillar 1: International Risk',
+          tabP2: 'Pillar 2: Total Defence',
+          p1GroupHeading: 'Pillar 1: International Risk & Compliance (Middle East & Surrounding Regions)',
+          p2GroupHeading: 'Pillar 2: Total Defence & Corporate Preparedness (Sweden)',
+          pkg1Time: '3–7 business days',
+          pkg1Title: 'OSINT Due Diligence',
+          pkg1Desc: 'Counterparty screening of distributors and partners in the Middle East and surrounding regions across sanctions lists, registries, and regional primary sources in original languages.',
+          pkg1L1: 'Level 1 — Rapid Screening',
+          pkg1L1Sub: '4–6 page PDF • 3–5 days',
+          pkg1L2: 'Level 2 — Deep-Dive Analysis',
+          pkg1L2Sub: '12–15 page PDF • 5–7 days',
+          pkg1BtnL1: 'Select Level 1 →',
+          pkg1BtnL2: 'Select Level 2 →',
+          pkg2Time: '2 weeks',
+          pkg2Title: 'Export & Sanctions Control',
+          pkg2Desc: 'Tailored internal export control policy, KYC screening checklist, and a 2-page written field guide for sales and procurement on free-zone and diversion red flags.',
+          pkg2PriceLabel: 'Written Framework',
+          pkg2PriceSub: 'Fixed project fee',
+          pkg3Time: '6-month term',
+          pkg3Title: 'MENA Risk Retainer',
+          pkg3Desc: 'Monthly sector-specific intelligence brief (3–4 pages), quarterly written scenario outlook, and up to two urgent written flash-alerts per quarter.',
+          pkg3PriceLabel: 'Ongoing Monitoring',
+          pkg3PriceSub: 'Monthly subscription',
+          pkgATime: '2 weeks',
+          pkgATitle: 'Preparedness & Vulnerability Inventory',
+          pkgADesc: 'Contractual and supplier dependency map, personnel & war-placement matrix, MCF and sector authority contact map, and internal threat / criminal-economy checklist.',
+          pkgAPriceLabel: 'Written Inventory',
+          pkgAPriceSub: 'Fixed project fee',
+          pkgBTime: '2–3 weeks',
+          pkgBTitle: 'Continuity & Stress-Test-in-a-Box',
+          pkgBDesc: 'Three printable 1-page action cards (power, IT, water disruption) aligned with MCF guidelines, plus a self-run 60-min tabletop exercise kit based on the 7 total defence scenarios.',
+          pkgBPriceLabel: 'Action Cards & Kit',
+          pkgBPriceSub: 'Fixed project fee',
+          pkgCTime: '1–2 weeks',
+          pkgCTitle: 'Regulatory Gap Analysis (CER & NIS 2)',
+          pkgCDesc: 'Written applicability and gap assessment covering NIS 2 information security and the upcoming CER Directive (2027) for physical and personnel security, with a 12-month roadmap.',
+          pkgCPriceLabel: 'Gap Analysis & Plan',
+          pkgCPriceSub: 'Fixed project fee',
+          selectPkgBtn: 'Select package →',
+          pricingNote: 'All prices in SEK excl. VAT. Every deliverable is 100% self-contained in writing—no mandatory meetings or trainings. Optional digital oral Q&A (45 min) is available strictly on request (3,500 SEK).',
+          pricingSampleLink: 'View sample report →',
+          methEyebrow: 'ASYNCHRONOUS METHODOLOGY',
+          methTitle: 'From digital submission to board-ready deliverable',
+          m1Step: '01 // DIGITAL SUBMISSION',
+          m1Title: 'Zero sales calls or kickoff meetings',
+          m1Desc: 'Submit concise assignment details via the form below. Written confirmation with fixed pricing and delivery date is sent within 24 hours.',
+          m2Step: '02 // ANALYSIS & ARCHIVING',
+          m2Title: 'Primary sources & regulatory frameworks',
+          m2Desc: 'Verification against regional primary sources in original languages, official registries, and MCF/EU frameworks with cryptographic web archiving.',
+          m3Step: '03 // SELF-CONTAINED DELIVERY',
+          m3Title: 'Board-ready PDF straight to your inbox',
+          m3Desc: 'Complete report featuring an Executive Summary, traffic-light or action matrix, and verifiable source appendix delivered directly by email.',
+          orderEyebrow: 'ASYNCHRONOUS COMMISSIONING',
+          orderTitle: 'Commission assignment or quote',
+          orderDesc: 'Select a business pillar and package below. All assignments are managed in writing from submission to final delivery, with confirmation within 24 hours.',
+          orderConfTitle: 'Confidentiality & GDPR',
+          orderConfDesc: 'All inquiries are handled strictly confidentially. OSINT assignments cover legal entities (B2B) and open public sources in compliance with GDPR.',
+          lblPillar: 'Business Pillar *',
+          optPillar1: 'Pillar 1: International Risk & Compliance',
+          optPillar2: 'Pillar 2: Total Defence & Corporate Preparedness',
+          lblPackage: 'Service Package *',
+          lblP1Target: 'Target Company / Counterparty *',
+          phP1Target: 'e.g. Al-Mada Precision Trading FZCO',
+          lblP1Region: 'Country / Free Zone *',
+          phP1Region: 'e.g. Dubai JAFZA, Riyadh, Qatar',
+          lblP2Industry: 'Industry & Headcount *',
+          phP2Industry: 'e.g. Manufacturing / Logistics, approx. 65 staff',
+          lblP2Public: 'Public-sector or critical supply-chain contracts?',
+          optYes: 'Yes',
+          optNo: 'No',
+          optUnsure: 'Unsure / Indirect subcontractor',
+          lblName: 'Your Name *',
+          lblOrg: 'Organization *',
+          lblEmail: 'Work Email *',
+          lblNotes: 'Purpose, priorities, or additional context',
+          phNotes: 'Briefly outline the planned relationship, priorities (e.g. MCF scenarios, war-placement, CER/NIS 2), or specific risk questions.',
+          lblAddon: 'Add optional digital oral Q&A, 45 min (+3,500 SEK excl. VAT)',
+          lblTerms: 'I confirm this inquiry concerns decision intelligence for a legal entity and consent to confidential GDPR processing. *',
+          formFooterNote: 'Excl. VAT // 30-day invoice terms',
+          btnSubmit: 'Submit written commission',
+          errValidation: 'Please complete all required fields (*), enter a valid work email, and accept the confidentiality terms.',
+          confBadge: 'Written inquiry registered',
+          confThanks: 'Thank you,',
+          confMsgPrefix: 'Your assignment brief has been received. A written confirmation with fixed pricing and estimated delivery date will be sent to',
+          confMsgSuffix: 'within 24 hours.',
+          confRefLabel: 'Reference ID',
+          confPkgLabel: 'Selected Package',
+          confScopeLabel: 'Assignment Scope',
+          confAddonLabel: 'Optional Add-on',
+          addonYesText: 'Digital oral Q&A, 45 min (+3,500 SEK)',
+          addonNoText: 'Written report delivery only',
+          btnCopySummary: 'Copy summary',
+          btnCopied: 'Copied!',
+          btnNewOrder: 'Submit another inquiry →',
+          footerLoc: 'Stockholm, Sweden',
+          footerLegal: 'Axiom Risk & Compliance delivers written decision intelligence in B2B OSINT due diligence, export control, and corporate preparedness. All processing complies with GDPR and does not constitute legal representation.',
+          modalBarTitle: 'SAMPLE REPORT // DD-2026-041',
+          btnPrint: 'Print / Save as PDF',
+          btnClose: 'Close ×',
+          packages: {
+            pillar1: [
+              { id: 'osint_l1', label: 'OSINT Due Diligence – Level 1 (9,500 SEK)' },
+              { id: 'osint_l2', label: 'OSINT Due Diligence – Level 2 (19,500 SEK)' },
+              { id: 'export_ctrl', label: 'Export & Sanctions Control (15,000–24,000 SEK)' },
+              { id: 'mena_retainer', label: 'MENA Risk Retainer (10,000–15,000 SEK/mo)' }
+            ],
+            pillar2: [
+              { id: 'pkg_a', label: 'Package A: Preparedness & Vulnerability Inventory (16,000–24,000 SEK)' },
+              { id: 'pkg_b', label: 'Package B: Continuity & Stress-Test-in-a-Box (18,000–26,000 SEK)' },
+              { id: 'pkg_c', label: 'Package C: Regulatory Gap Analysis CER & NIS 2 (14,000–22,000 SEK)' }
+            ]
+          }
+        },
+        ar: {
+          docTitle: 'أكسيوم للمخاطر والامتثال — تحليل المخاطر الدولية والاستعداد المؤسسي',
+          navServices: 'الخدمات',
+          navMethodology: 'المنهجية',
+          navSample: 'تقرير نموذجي',
+          navOrder: 'طلب خدمة',
+          heroEyebrow: 'ستوكهولم • الدول الإسكندنافية والشرق الأوسط',
+          heroTitle: 'تحليل مخاطر قائم على الأدلة، فحص الأطراف المقابلة، والاستعداد المؤسسي.',
+          heroSubtitle: 'نقدّم تقارير قرار موثقة بالمصادر للمؤسسات السويدية والدولية — بدءاً من الفحص الاستقصائي (OSINT) وضوابط التصدير في الشرق الأوسط والمناطق المجاورة، وصولاً إلى خطط الاستعداد والدفاع الشامل في السويد. تسليم كتابي متكامل بنسبة 100% دون اجتماعات إلزامية.',
+          heroCtaPrimary: 'طلب خدمة',
+          heroCtaSecondary: 'استعراض تقرير نموذجي',
+          heroFact1Label: 'نموذج العمل',
+          heroFact1Val: 'غير متزامن 100%',
+          heroFact2Label: 'صيغة التسليم',
+          heroFact2Val: 'تقرير PDF متكامل',
+          heroFact3Label: 'التأكيد الكتابي',
+          heroFact3Val: 'خلال 24 ساعة',
+          previewRef: 'DD-2026-041 // فحص المستوى الأول',
+          previewBadge: 'نموذج',
+          previewTargetLabel: 'الجهة محل الفحص',
+          previewJurisdiction: 'الاختصاص: المنطقة الحرة لجبل علي (JAFZA)، دبي، الإمارات',
+          previewVerdictTitle: 'التقييم العام: أصفر (مخاطر مرتفعة)',
+          previewVerdictText: 'رخصة سارية دون إدراج مباشر في قوائم العقوبات، مع رصد ثلاث إشارات تحذيرية تتعلق بشريك سابق ونزاع محلي وتدفقات المنطقة الحرة.',
+          badgeAmber: 'أصفر',
+          previewFinding1: 'حذف مرجعية شريك سابق (2026) مدرج ضمن قيود التصدير الأوروبية.',
+          previewFinding2: 'رصد نزاع جمركي مدني في الأرشيف الإقليمي بلغته الأصلية.',
+          previewSources: '7 مصادر مؤرشفة',
+          previewOpenCta: 'فتح التقرير النموذجي الكامل ←',
+          pillarsEyebrow: 'ركيزتان للأعمال — تحليل أمني متكامل',
+          pillarsTitle: 'المخاطر الجيوسياسية العالمية والمرونة الوطنية وجهان لعملة واحدة.',
+          pillarsDesc: 'تؤثر اضطرابات سلاسل الإمداد وتشديد أنظمة العقوبات والتهديدات الداخلية بشكل مباشر على قدرة الشركات على الإيفاء بالتزاماتها. تجمع أكسيوم بين الاستخبارات الإقليمية المفتوحة والتخطيط التشغيلي للاستمرارية والدفاع الشامل.',
+          p1Label: 'الركيزة 01 // الشرق الأوسط والمناطق المجاورة',
+          p1Title: 'المخاطر الدولية والامتثال',
+          p1Desc: 'تترك قواعد البيانات الغربية التقليدية فجوة معرفية عند التعامل في الشرق الأوسط والمناطق المجاورة. نعتمد الاستقاء المباشر من المصادر الأولية الإقليمية بلغاتها الأصلية لكشف مخاطر العقوبات وهياكل الملكية والتعرض الجيوسياسي.',
+          p1Cta: 'عرض باقات الركيزة الأولى ←',
+          p2Label: 'الركيزة 02 // السويد',
+          p2Title: 'الدفاع الشامل والاستعداد المؤسسي',
+          p2Desc: 'أصبح التخطيط للاستعداد ميزة تنافسية ومتطلباً أساسياً لعقود القطاع العام. نحوّل أطر هيئة الدفاع المدني السويدية (MCF) والسيناريوهات السبعة للقوات المسلحة وقواعد التكليف وتوجيهي NIS 2 وCER 2027 إلى وثائق حوكمة مكتوبة وعملية.',
+          p2Cta: 'عرض باقات الركيزة الثانية ←',
+          servicesEyebrow: 'الخدمات والأسعار',
+          servicesTitle: 'باقات قرار مكتوبة ومحددة النطاق بنسبة 100%.',
+          tabAll: 'جميع الخدمات',
+          tabP1: 'الركيزة 1: المخاطر الدولية',
+          tabP2: 'الركيزة 2: الدفاع الشامل',
+          p1GroupHeading: 'الركيزة الأولى: المخاطر الدولية والامتثال (الشرق الأوسط والمناطق المجاورة)',
+          p2GroupHeading: 'الركيزة الثانية: الدفاع الشامل والاستعداد المؤسسي (السويد)',
+          pkg1Time: '3–7 أيام عمل',
+          pkg1Title: 'الفحص الاستقصائي (OSINT Due Diligence)',
+          pkg1Desc: 'فحص الموزعين والشركاء في الشرق الأوسط والمناطق المجاورة عبر قوائم العقوبات والسجلات والمصادر الأولية الإقليمية بلغاتها الأصلية.',
+          pkg1L1: 'المستوى 1 — فحص سريع',
+          pkg1L1Sub: '4–6 صفحات PDF • 3–5 أيام',
+          pkg1L2: 'المستوى 2 — تحليل معمّق',
+          pkg1L2Sub: '12–15 صفحة PDF • 5–7 أيام',
+          pkg1BtnL1: 'اختيار المستوى 1 ←',
+          pkg1BtnL2: 'اختيار المستوى 2 ←',
+          pkg2Time: 'أسبوعان',
+          pkg2Title: 'ضوابط التصدير والعقوبات',
+          pkg2Desc: 'سياسة داخلية مخصصة لضوابط التصدير، وقائمة فحص اعرف عميلك (KYC)، ودليل عملي من صفحتين لفرق المبيعات والمشتريات حول مخاطر المناطق الحرة وإعادة التوجيه.',
+          pkg2PriceLabel: 'إطار عمل مكتوب',
+          pkg2PriceSub: 'سعر مشروع ثابت',
+          pkg3Time: 'التزام 6 أشهر',
+          pkg3Title: 'اشتراك رصد المخاطر (MENA Retainer)',
+          pkg3Desc: 'تقرير شهري مخصص لقطاع العميل (3–4 صفحات)، واستشراف سيناريوهات ربع سنوي مكتوب، وما يصل إلى تنبيهين عاجلين مكتوبين كل ربع سنة.',
+          pkg3PriceLabel: 'رصد مستمر',
+          pkg3PriceSub: 'اشتراك شهري',
+          pkgATime: 'أسبوعان',
+          pkgATitle: 'الباقة أ: جرد الاستعداد ونقاط الضعف',
+          pkgADesc: 'خريطة اعتماد العقود والموردين، ومصفوفة الموظفين والتكليف في الأزمات، وخريطة التواصل مع MCF والهيئات القطاعية، وقائمة فحص مخاطر الاقتصاد الإجرامي.',
+          pkgAPriceLabel: 'جرد مكتوب',
+          pkgAPriceSub: 'سعر مشروع ثابت',
+          pkgBTime: '2–3 أسابيع',
+          pkgBTitle: 'الباقة ب: الاستمرارية وحقيبة اختبار الإجهاد',
+          pkgBDesc: 'ثلاث بطاقات إجراءات قابلة للطباعة (انقطاع الكهرباء، التقنية، المياه) وفق إرشادات MCF، مع تمرين طاولة ذاتي التشغيل (60 دقيقة) مبني على السيناريوهات السبعة للدفاع الشامل.',
+          pkgBPriceLabel: 'بطاقات وتمرين ذاتي',
+          pkgBPriceSub: 'سعر مشروع ثابت',
+          pkgCTime: '1–2 أسبوع',
+          pkgCTitle: 'الباقة ج: تحليل الفجوات التنظيمية (CER & NIS 2)',
+          pkgCDesc: 'تقييم مكتوب لمتطلبات NIS 2 وتوجيه CER القادم (2027) للأمن المادي وأمن الأفراد، مرفقاً بخارطة طريق تنفيذية ذات أولوية لمدة 12 شهراً.',
+          pkgCPriceLabel: 'تحليل وخارطة طريق',
+          pkgCPriceSub: 'سعر مشروع ثابت',
+          selectPkgBtn: 'اختيار الباقة ←',
+          pricingNote: 'جميع الأسعار بالكرونة السويدية (SEK) غير شاملة ضريبة القيمة المضافة. جميع المخرجات مكتوبة ومتكاملة ذاتياً دون اجتماعات أو ورش عمل. تتوفر جلسة أسئلة وأجوبة رقمية (45 دقيقة) كإضافة اختيارية عند الطلب فقط (3,500 كرونة).',
+          pricingSampleLink: 'استعراض التقرير النموذجي ←',
+          methEyebrow: 'منهجية غير متزامنة',
+          methTitle: 'من الطلب الرقمي إلى تقرير قرار جاهز للإدارة',
+          m1Step: '01 // طلب رقمي مباشر',
+          m1Title: 'دون مكالمات مبيعات أو اجتماعات تمهيدية',
+          m1Desc: 'أرسل تفاصيل المهمة باختصار عبر النموذج أدناه. يصلك تأكيد كتابي بالسعر الثابت وتاريخ التسليم خلال 24 ساعة.',
+          m2Step: '02 // التحليل وأرشفة المصادر',
+          m2Title: 'مصادر أولية وأطر تنظيمية',
+          m2Desc: 'فحص المصادر الأولية الإقليمية بلغاتها الأصلية والسجلات الرسمية وأطر MCF والاتحاد الأوروبي مع أرشفة رقمية موثقة بالختم الزمني.',
+          m3Step: '03 // تسليم كتابي متكامل',
+          m3Title: 'تقرير PDF جاهز لمجلس الإدارة',
+          m3Desc: 'تقرير متكامل يتضمن ملخصاً تنفيذياً ومصفوفة مخاطر أو إجراءات وملحق مصادر قابل للتحقق مباشرة إلى بريدك الإلكتروني.',
+          orderEyebrow: 'طلب خدمة غير متزامن',
+          orderTitle: 'اطلب مهمة أو عرض سعر',
+          orderDesc: 'اختر الركيزة والباقة أدناه. تُدار جميع المهام كتابياً من لحظة الطلب حتى التسليم النهائي، مع تأكيد كتابي خلال 24 ساعة.',
+          orderConfTitle: 'السرية وحماية البيانات (GDPR)',
+          orderConfDesc: 'تُعامل جميع الطلبات بسرية تامة. تقتصر مهام الفحص الاستقصائي على الكيانات الاعتبارية (B2B) والمصادر العامة المفتوحة وفق لائحة GDPR.',
+          lblPillar: 'ركيزة الأعمال *',
+          optPillar1: 'الركيزة 1: المخاطر الدولية والامتثال',
+          optPillar2: 'الركيزة 2: الدفاع الشامل والاستعداد المؤسسي',
+          lblPackage: 'الباقة المطلوبة *',
+          lblP1Target: 'الشركة المستهدفة / الطرف المقابل *',
+          phP1Target: 'مثال: Al-Mada Precision Trading FZCO',
+          lblP1Region: 'الدولة / المنطقة الحرة *',
+          phP1Region: 'مثال: دبي JAFZA، الرياض، قطر',
+          lblP2Industry: 'القطاع وعدد الموظفين *',
+          phP2Industry: 'مثال: التصنيع / اللوجستيات، نحو 65 موظفاً',
+          lblP2Public: 'هل توجد عقود مع القطاع العام أو جهات حيوية؟',
+          optYes: 'نعم',
+          optNo: 'لا',
+          optUnsure: 'غير متأكد / مقاول من الباطن',
+          lblName: 'الاسم الكامل *',
+          lblOrg: 'المؤسسة / الشركة *',
+          lblEmail: 'البريد الإلكتروني للعمل *',
+          lblNotes: 'الغرض أو الأولويات أو تفاصيل إضافية',
+          phNotes: 'اذكر باختصار طبيعة العلاقة التجارية المخططة أو الأولويات (مثل سيناريوهات MCF، التكليف، CER/NIS 2) أو أي استفسارات محددة.',
+          lblAddon: 'إضافة جلسة أسئلة وأجوبة رقمية، 45 دقيقة (+3,500 كرونة غير شاملة الضريبة)',
+          lblTerms: 'أؤكد أن الطلب يتعلق بتقرير قرار لكيان اعتباري وأوافق على المعالجة السرية وفق لائحة GDPR. *',
+          formFooterNote: 'غير شامل الضريبة // فاتورة لمدة 30 يوماً',
+          btnSubmit: 'إرسال الطلب الكتابي',
+          errValidation: 'يرجى تعبئة جميع الحقول الإلزامية (*)، وإدخال بريد إلكتروني صحيح، والموافقة على شروط السرية.',
+          confBadge: 'تم تسجيل الطلب الكتابي',
+          confThanks: 'شكراً لك،',
+          confMsgPrefix: 'تم استلام ملخص مهمتك بنجاح. سيتم إرسال تأكيد كتابي بالسعر الثابت وتاريخ التسليم المتوقع إلى',
+          confMsgSuffix: 'خلال 24 ساعة.',
+          confRefLabel: 'الرقم المرجعي',
+          confPkgLabel: 'الباقة المختارة',
+          confScopeLabel: 'نطاق المهمة',
+          confAddonLabel: 'الإضافات',
+          addonYesText: 'جلسة أسئلة وأجوبة رقمية، 45 دقيقة (+3,500 كرونة)',
+          addonNoText: 'تسليم تقرير مكتوب فقط',
+          btnCopySummary: 'نسخ الملخص',
+          btnCopied: 'تم النسخ!',
+          btnNewOrder: 'إرسال طلب جديد ←',
+          footerLoc: 'ستوكهولم، السويد',
+          footerLegal: 'تقدّم أكسيوم للمخاطر والامتثال تقارير قرار مكتوبة في الفحص الاستقصائي للشركات (B2B) وضوابط التصدير والاستعداد المؤسسي. تتم جميع الإجراءات بسرية تامة وفق GDPR ولا تُعد تمثيلاً قانونياً.',
+          modalBarTitle: 'تقرير نموذجي // DD-2026-041',
+          btnPrint: 'طباعة / حفظ كملف PDF',
+          btnClose: 'إغلاق ×',
+          packages: {
+            pillar1: [
+              { id: 'osint_l1', label: 'OSINT Due Diligence – المستوى 1 (9,500 SEK)' },
+              { id: 'osint_l2', label: 'OSINT Due Diligence – المستوى 2 (19,500 SEK)' },
+              { id: 'export_ctrl', label: 'ضوابط التصدير والعقوبات (15,000–24,000 SEK)' },
+              { id: 'mena_retainer', label: 'اشتراك رصد المخاطر MENA (10,000–15,000 SEK/شهر)' }
+            ],
+            pillar2: [
+              { id: 'pkg_a', label: 'الباقة أ: جرد الاستعداد ونقاط الضعف (16,000–24,000 SEK)' },
+              { id: 'pkg_b', label: 'الباقة ب: الاستمرارية وحقيبة اختبار الإجهاد (18,000–26,000 SEK)' },
+              { id: 'pkg_c', label: 'الباقة ج: تحليل الفجوات CER & NIS 2 (14,000–22,000 SEK)' }
+            ]
+          }
+        }
+      };
+
+      /* =====================================================================
+         2. SAMPLE REPORT MODAL TEMPLATES (SV, EN, AR)
+      ===================================================================== */
+      function getSampleReportHTML(lang) {
+        const isAr = lang === 'ar';
+        const isEn = lang === 'en';
+
+        const r = {
+          sub: isAr ? 'تقرير فحص استقصائي (OSINT) // المستوى 1' : isEn ? 'OSINT DUE DILIGENCE REPORT // LEVEL 1' : 'OSINT DUE DILIGENCE-RAPPORT // NIVÅ 1',
+          conf: isAr ? 'سري // نموذج عمل' : isEn ? 'CONFIDENTIAL // SAMPLE' : 'KONFIDENTIELLT // ARBETSPROV',
+          title: isAr ? 'فحص الطرف المقابل: Al-Mada Precision Trading FZCO' : isEn ? 'Counterparty Screening: Al-Mada Precision Trading FZCO' : 'Motpartsgranskning: Al-Mada Precision Trading FZCO',
+          mObj: isAr ? 'الجهة محل الفحص' : isEn ? 'Target Entity' : 'Granskat objekt',
+          mJur: isAr ? 'الاختصاص القضائي' : isEn ? 'Jurisdiction' : 'Jurisdiktion',
+          mJurVal: isAr ? 'المنطقة الحرة لجبل علي (JAFZA)، دبي، الإمارات العربية المتحدة' : isEn ? 'Jebel Ali Free Zone (JAFZA), Dubai, United Arab Emirates' : 'Jebel Ali Free Zone (JAFZA), Dubai, Förenade Arabemiraten',
+          mType: isAr ? 'نوع المهمة' : isEn ? 'Assignment Type' : 'Uppdragstyp',
+          mTypeVal: isAr ? 'المستوى 1 – فحص سريع قبل توقيع اتفاقية توزيع (مصادر مفتوحة)' : isEn ? 'Level 1 – Rapid Pre-Contract Screening (Open Sources)' : 'Nivå 1 – Snabbscreening inför distributionsavtal (Öppna källor)',
+          mDate: isAr ? 'تاريخ الفحص' : isEn ? 'Review Date' : 'Granskningsdatum',
+          s1Title: isAr ? '1. الملخص التنفيذي وتقييم المخاطر' : isEn ? '1. Executive Summary & Traffic-Light Verdict' : '1. Executive Summary & Trafikljusbedömning',
+          verdictTitle: isAr ? 'التقييم العام للمخاطر: أصفر (مخاطر مرتفعة)' : isEn ? 'OVERALL RISK VERDICT: AMBER (ELEVATED RISK)' : 'SAMLAD RISKBEDÖMNING: GUL (FÖRHÖJD RISK)',
+          verdictBody: isAr
+            ? 'شركة Al-Mada Precision Trading FZCO كيان مسجل ونشط دون إدراج مباشر في قوائم العقوبات. غير أن الفحص رصد ثلاث إشارات تحذيرية ملموسة تتعلق بشريك تجاري سابق، ونزاع تجاري في الأرشيف الإقليمي، ومخاطر مرتفعة لإعادة توجيه السلع عبر المنطقة الحرة. التوصية: التريث قبل التوقيع لحين استلام شهادة مستخدم نهائي (EUC) وإثبات ملكية موثق، أو الترقية إلى فحص المستوى الثاني.'
+            : isEn
+            ? 'Al-Mada Precision Trading FZCO is an actively registered entity with no direct sanctions hits. However, the review identifies three concrete red flags regarding a historical business partner, a commercial dispute in regional archives, and elevated transshipment risk via a free zone. Recommendation: Hold signature pending a signed End-User Certificate (EUC) and verified ownership registry extract, or upgrade to Level 2 UBO due diligence.'
+            : 'Al-Mada Precision Trading FZCO är ett aktivt registrerat bolag utan direkta sanktionsträffar. Granskningen identifierar dock tre konkreta varningssignaler kring historiska affärspartners, en civilrättslig tvist i regionala arkiv samt förhöjd risk för omdirigering via frizon. Rekommendation: Avvakta signering tills motparten lämnat slutanvändarintyg (EUC) och verifierat ägarintyg, alternativt uppgradera till Nivå 2.',
+          s2Title: isAr ? '2. التحقق من السجل التجاري' : isEn ? '2. Verified Company Profile' : '2. Bolagsprofil & Registerverifiering',
+          s3Title: isAr ? '3. نتائج الفحص حسب مجال المخاطر' : isEn ? '3. Risk Breakdown by Domain' : '3. Granskningsresultat per riskområde',
+          d1: isAr ? '3.1 العقوبات والأشخاص المعرضون سياسياً (PEP) والكيانات الخارجية [أخضر]' : isEn ? '3.1 Sanctions, PEP & Offshore Links [GREEN]' : '3.1 Sanktioner, PEP och Offshore [GRÖN]',
+          d1p: isAr
+            ? 'لم تُسجل أي مطابقات مباشرة للشركة أو مديرها العام في قوائم عقوبات الاتحاد الأوروبي أو OFAC أو الأمم المتحدة، ولا توجد مطابقات مباشرة في قاعدة بيانات ICIJ Offshore Leaks.'
+            : isEn
+            ? 'No direct hits for the entity or its listed General Manager across OpenSanctions, EU Sanctions Map, or OFAC SDN lists. No direct hits in the ICIJ Offshore Leaks Database.'
+            : 'Inga direkta träffar på bolaget eller dess listade VD i OpenSanctions, EU Sanctions Map eller OFAC SDN-lista. Inga direkta träffar i ICIJ Offshore Leaks Database.',
+          d2: isAr ? '3.2 ضوابط التصدير وتدفقات التجارة [أصفر]' : isEn ? '3.2 Export Control & Trade Flows [AMBER]' : '3.2 Exportkontroll och handelsflöden [GUL]',
+          d2p: isAr
+            ? 'تعمل الشركة في المنطقة الحرة لجبل علي (JAFZA)، وهي مركز إعادة شحن رئيسي. تُظهر بوالص الشحن المفتوحة (ImportYeti) استيراد أجهزة قياس صناعية بجهة وصول نهائية مسجلة كمستودع منطقة حرة فقط دون تحديد مستخدم نهائي محلي.'
+            : isEn
+            ? 'Operates in Jebel Ali Free Zone (JAFZA), a major transshipment hub. Open bills of lading (ImportYeti) show imports of industrial flow meters consigned solely to "JAFZA Warehouse 14" without a named local end-user.'
+            : 'Bolaget opererar i Jebel Ali Free Zone (JAFZA), en central omlastningshubb. Öppna konossement (ImportYeti) visar import av industriella flödesmätare med slutdestination registrerad enbart som "JAFZA Warehouse 14" utan angiven lokal slutkund.',
+          d3: isAr ? '3.3 الإعلام السلبي والنزاعات المحلية في المصادر الأولية [أصفر]' : isEn ? '3.3 Adverse Media & Local Litigation in Original-Language Archives [AMBER]' : '3.3 Negativ press och lokala rättstvister i primärkällor [GUL]',
+          d3p: isAr
+            ? 'لم تظهر أي مقالات سلبية في قواعد البيانات الغربية. غير أن البحث الموجه في المصادر الأولية الإقليمية بلغتها الأصلية رصد إشعاراً من نوفمبر 2025 حول نزاع مالي مدني مع شركة شحن محلية بشأن تخليص جمركي متأخر.'
+            : isEn
+            ? 'No adverse media appeared in standard Western databases. Targeted retrieval in regional primary sources in their original languages identified a November 2025 commercial notice regarding a civil payment dispute with a local freight forwarder over delayed customs clearance.'
+            : 'Inga negativa artiklar återfanns i västerländska standarddatabaser. Riktad inhämtning i regionala primärkällor på originalspråk identifierade dock en notis från november 2025 om en civilrättslig betalningstvist med en lokal speditionsfirma kring försenade tullklareringar.',
+          d4: isAr ? '3.4 البصمة الرقمية والأرشيف التاريخي (Wayback Machine) [أصفر]' : isEn ? '3.4 Digital Footprint & Wayback Machine History [AMBER]' : '3.4 Digitalt fotavtryck och Wayback Machine-historik [GUL]',
+          d4p: isAr
+            ? 'أظهرت مقارنة الموقع الإلكتروني بين أكتوبر 2024 وديسمبر 2026 حذف قسم "الشركاء الإقليميون"، بما في ذلك مرجعية لشركة Vektor-Tech Logistics التي أُدرجت لاحقاً ضمن قيود التصدير الأوروبية.'
+            : isEn
+            ? 'Comparison between October 2024 and December 2026 snapshots reveals removal of a "Regional Partners" listing for Vektor-Tech Logistics, an entity subsequently placed under EU export restrictions.'
+            : 'Jämförelse mellan oktober 2024 och december 2026 visar att avsnittet "Regional Partners" rensats från en referens till Vektor-Tech Logistics, ett bolag som numera omfattas av EU:s exportrestriktioner.',
+          s4Title: isAr ? '4. ملحق المصادر والمنهجية' : isEn ? '4. Source Appendix & Methodology' : '4. Källbilaga & Metod',
+          s5Title: isAr ? '5. إخلاء المسؤولية القانوني' : isEn ? '5. Legal Disclaimer' : '5. Ansvarsbegränsning',
+          s5Body: isAr
+            ? 'يمثل هذا التقرير نموذجاً افتراضياً أعدته أكسيوم للمخاطر والامتثال لتوضيح المنهجية وصيغة التسليم. تستند التقارير الفعلية إلى المصادر المفتوحة المتاحة وقت الفحص ولا تُعد استشارة قانونية.'
+            : isEn
+            ? 'This report is a fictional sample prepared by Axiom Risk & Compliance to illustrate methodology and format. Live reports constitute open-source decision intelligence available at the time of review and do not constitute legal advice.'
+            : 'Denna rapport utgör ett fiktivt arbetsprov framtaget av Axiom Risk & Compliance för att illustrera metodik och format. Skarpa rapporter utgör beslutsunderlag baserade på öppna källor vid granskningstillfället och utgör ej juridisk rådgivning.'
+        };
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-hairline pb-6 mb-7">
+            <div class="wordmark-bar">
+              <p class="font-sans font-semibold text-sm tracking-[0.14em] text-navy uppercase">AXIOM RISK &amp; COMPLIANCE</p>
+              <p class="font-mono text-[11px] text-stone mt-1">${r.sub}</p>
+            </div>
+            <div class="sm:text-end">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-stone">${r.conf}</p>
+              <p class="font-mono text-xs text-navy mt-1">Ref: DD-2026-041</p>
+            </div>
+          </div>
+
+          <div class="mb-7">
+            <h2 id="modalReportTitle" class="editorial-heading font-semibold text-xl sm:text-2xl text-navy mb-1">${r.title}</h2>
+            <p dir="rtl" lang="ar" class="font-arabic text-base text-stone mb-4">المدى للتجارة الدقيقة م.م.ح</p>
+
+            <div class="overflow-x-auto border border-hairline rounded">
+              <table class="w-full text-start border-collapse text-xs sm:text-[13px]">
+                <tbody class="divide-y divide-hairline">
+                  <tr><th class="bg-alabaster font-mono font-medium text-stone uppercase px-3.5 py-2.5 w-1/3 text-start">${r.mObj}</th><td class="px-3.5 py-2.5 font-medium text-navy">Al-Mada Precision Trading FZCO</td></tr>
+                  <tr><th class="bg-alabaster font-mono font-medium text-stone uppercase px-3.5 py-2.5 text-start">${r.mJur}</th><td class="px-3.5 py-2.5">${r.mJurVal}</td></tr>
+                  <tr><th class="bg-alabaster font-mono font-medium text-stone uppercase px-3.5 py-2.5 text-start">${r.mType}</th><td class="px-3.5 py-2.5">${r.mTypeVal}</td></tr>
+                  <tr><th class="bg-alabaster font-mono font-medium text-stone uppercase px-3.5 py-2.5 text-start">${r.mDate}</th><td class="px-3.5 py-2.5 font-mono">2026-12-28</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <section class="mb-7">
+            <h3 class="editorial-heading font-semibold text-lg text-navy border-b border-hairline pb-2 mb-4">${r.s1Title}</h3>
+            <div class="bg-tlAmberBg accent-callout-amber p-4 sm:p-5 rounded">
+              <p class="font-mono text-xs font-medium text-tlAmberText uppercase tracking-wide mb-2">${r.verdictTitle}</p>
+              <p class="text-xs sm:text-sm leading-relaxed text-ink">${r.verdictBody}</p>
+            </div>
+          </section>
+
+          <section class="mb-7 space-y-4">
+            <h3 class="editorial-heading font-semibold text-lg text-navy border-b border-hairline pb-2">${r.s3Title}</h3>
+            <div>
+              <h4 class="font-semibold text-sm text-navy mb-1">${r.d1}</h4>
+              <p class="text-xs sm:text-sm leading-relaxed text-ink/90">${r.d1p}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm text-navy mb-1">${r.d2}</h4>
+              <p class="text-xs sm:text-sm leading-relaxed text-ink/90">${r.d2p}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm text-navy mb-1">${r.d3}</h4>
+              <p class="text-xs sm:text-sm leading-relaxed text-ink/90">${r.d3p}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm text-navy mb-1">${r.d4}</h4>
+              <p class="text-xs sm:text-sm leading-relaxed text-ink/90">${r.d4p}</p>
+            </div>
+          </section>
+
+          <section class="mb-7">
+            <h3 class="editorial-heading font-semibold text-lg text-navy border-b border-hairline pb-2 mb-3">${r.s4Title}</h3>
+            <div class="overflow-x-auto border border-hairline rounded">
+              <table class="w-full text-start border-collapse text-xs">
+                <thead>
+                  <tr class="bg-alabaster border-b border-hairline font-mono text-[11px] text-stone uppercase">
+                    <th class="px-3 py-2 text-start">#</th>
+                    <th class="px-3 py-2 text-start">Source / Registry</th>
+                    <th class="px-3 py-2 text-start">Archive ID</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline font-mono">
+                  <tr><td class="px-3 py-2 text-stone">01</td><td class="px-3 py-2 font-sans font-medium text-navy">UAE National Economic Register (NER) &amp; JAFZA</td><td class="px-3 py-2 text-stone">HLY-2026-001A</td></tr>
+                  <tr><td class="px-3 py-2 text-stone">02</td><td class="px-3 py-2 font-sans font-medium text-navy">OpenSanctions &amp; EU Sanctions Map</td><td class="px-3 py-2 text-stone">HLY-2026-002B</td></tr>
+                  <tr><td class="px-3 py-2 text-stone">03</td><td class="px-3 py-2 font-sans font-medium text-navy">OFAC Sanctions List Search</td><td class="px-3 py-2 text-stone">HLY-2026-003C</td></tr>
+                  <tr><td class="px-3 py-2 text-stone">04</td><td class="px-3 py-2 font-sans font-medium text-navy">ICIJ Offshore Leaks Database</td><td class="px-3 py-2 text-stone">HLY-2026-004D</td></tr>
+                  <tr><td class="px-3 py-2 text-stone">05</td><td class="px-3 py-2 font-sans font-medium text-navy">ImportYeti (Bills of Lading)</td><td class="px-3 py-2 text-stone">HLY-2026-005E</td></tr>
+                  <tr><td class="px-3 py-2 text-stone">06</td><td class="px-3 py-2 font-sans font-medium text-navy">Wayback Machine (Internet Archive)</td><td class="px-3 py-2 text-stone">HLY-2026-006F</td></tr>
+                  <tr><td class="px-3 py-2 text-stone">07</td><td class="px-3 py-2 font-sans font-medium text-navy">Regional Primary Commercial &amp; Court Archives</td><td class="px-3 py-2 text-stone">HLY-2026-007G</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="border-t border-hairline pt-4">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-stone mb-1">${r.s5Title}</p>
+            <p class="text-[11.5px] leading-relaxed text-stone">${r.s5Body}</p>
+            <div class="mt-5 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone">
+              <span class="font-mono">AXIOM RISK &amp; COMPLIANCE // STOCKHOLM</span>
+              <span dir="rtl" lang="ar" class="font-arabic">أكسيوم للمخاطر والامتثال</span>
+            </div>
+          </section>
+        `;
+      }
+
+      /* =====================================================================
+         3. STATE & DOM REFERENCES
+      ===================================================================== */
+      let currentLang = 'sv';
+
+      const pillarSelect = document.getElementById('pillarSelect');
+      const packageSelect = document.getElementById('packageSelect');
+      const pillar1Fields = document.getElementById('pillar1Fields');
+      const pillar2Fields = document.getElementById('pillar2Fields');
+      const headerArabicBrand = document.getElementById('headerArabicBrand');
+
+      const pillar1Group = document.getElementById('pillar1Group');
+      const pillar2Group = document.getElementById('pillar2Group');
+      const filterTabs = document.querySelectorAll('.pillar-tab');
+
+      const reportModal = document.getElementById('reportModal');
+      const reportModalBody = document.getElementById('reportModalBody');
+      const closeReportBtn = document.getElementById('closeReportBtn');
+      const printReportBtn = document.getElementById('printReportBtn');
+
+      const orderForm = document.getElementById('orderForm');
+      const formError = document.getElementById('formError');
+      const orderConfirmation = document.getElementById('orderConfirmation');
+      const resetOrderBtn = document.getElementById('resetOrderBtn');
+      const copySummaryBtn = document.getElementById('copySummaryBtn');
+
+      /* =====================================================================
+         4. LANGUAGE SWITCHING ENGINE (SV / EN / AR + RTL)
+      ===================================================================== */
+      function populatePackageOptions(preserveValue) {
+        const pillar = pillarSelect.value;
+        const list = I18N[currentLang].packages[pillar];
+        const prev = preserveValue ? packageSelect.value : null;
+
+        packageSelect.innerHTML = '';
+        list.forEach(function (item) {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = item.label;
+          packageSelect.appendChild(opt);
+        });
+
+        if (prev && list.some(function (i) { return i.id === prev; })) {
+          packageSelect.value = prev;
+        }
+      }
+
+      function togglePillarFields() {
+        const isP1 = pillarSelect.value === 'pillar1';
+        pillar1Fields.classList.toggle('hidden', !isP1);
+        pillar2Fields.classList.toggle('hidden', isP1);
+        populatePackageOptions(false);
+      }
+
+      function applyLanguage(lang, updateHash) {
+        if (!I18N[lang]) lang = 'sv';
+        currentLang = lang;
+        const dict = I18N[lang];
+
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = dict.docTitle;
+
+        headerArabicBrand.classList.toggle('hidden', lang !== 'ar');
+
+        // Update active state on all language buttons
+        document.querySelectorAll('[data-lang]').forEach(function (btn) {
+          if (btn.classList.contains('lang-btn')) {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
+          }
+        });
+
+        // Translate text nodes
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Translate placeholders
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        populatePackageOptions(true);
+        reportModalBody.innerHTML = getSampleReportHTML(lang);
+
+        if (updateHash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + lang);
+        }
+      }
+
+      document.querySelectorAll('[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      /* =====================================================================
+         5. PILLAR FILTER TABS & JUMP LINKS
+      ===================================================================== */
+      function setServiceFilter(filter) {
+        filterTabs.forEach(function (tab) {
+          tab.setAttribute('aria-selected', tab.getAttribute('data-filter') === filter ? 'true' : 'false');
+        });
+        pillar1Group.classList.toggle('hidden', filter === 'pillar2');
+        pillar2Group.classList.toggle('hidden', filter === 'pillar1');
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setServiceFilter(tab.getAttribute('data-filter'));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-pillar]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetPillar = btn.getAttribute('data-jump-pillar');
+          setServiceFilter(targetPillar);
+          document.getElementById('tjanster').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      /* =====================================================================
+         6. PRE-SELECT PACKAGE FROM SERVICE CARDS
+      ===================================================================== */
+      document.querySelectorAll('[data-select-pkg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const pkgId = btn.getAttribute('data-select-pkg');
+          const pillarId = btn.getAttribute('data-select-pillar');
+          pillarSelect.value = pillarId;
+          togglePillarFields();
+          packageSelect.value = pkgId;
+
+          orderConfirmation.classList.add('hidden');
+          orderForm.classList.remove('hidden');
+          document.getElementById('bestall').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      pillarSelect.addEventListener('change', togglePillarFields);
+
+      /* =====================================================================
+         7. SAMPLE REPORT MODAL & PRINT
+      ===================================================================== */
+      function openModal() {
+        reportModalBody.innerHTML = getSampleReportHTML(currentLang);
+        reportModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        closeReportBtn.focus();
+      }
+
+      function closeModal() {
+        reportModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-report]').forEach(function (el) {
+        el.addEventListener('click', openModal);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal();
+          }
+        });
+      });
+
+      closeReportBtn.addEventListener('click', closeModal);
+      reportModal.addEventListener('click', function (e) {
+        if (e.target === reportModal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !reportModal.classList.contains('hidden')) closeModal();
+      });
+      printReportBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      /* =====================================================================
+         8. ORDER FORM VALIDATION, CONFIRMATION & COPY SUMMARY
+      ===================================================================== */
+      let lastSummaryText = '';
+
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const dict = I18N[currentLang];
+        const isP1 = pillarSelect.value === 'pillar1';
+
+        const p1Target = document.getElementById('p1Target').value.trim();
+        const p1Region = document.getElementById('p1Region').value.trim();
+        const p2Industry = document.getElementById('p2Industry').value.trim();
+        const clientName = document.getElementById('clientName').value.trim();
+        const clientOrg = document.getElementById('clientOrg').value.trim();
+        const clientEmail = document.getElementById('clientEmail').value.trim();
+        const termsChecked = document.getElementById('termsCheck').checked;
+        const addonChecked = document.getElementById('addonQna').checked;
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail);
+        const pillarValid = isP1 ? (p1Target && p1Region) : Boolean(p2Industry);
+
+        if (!pillarValid || !clientName || !clientOrg || !emailValid || !termsChecked) {
+          formError.textContent = dict.errValidation;
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        formError.classList.add('hidden');
+
+        const refCode = 'AXM-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const selectedPkgLabel = packageSelect.options[packageSelect.selectedIndex].text;
+        const scopeText = isP1 ? (p1Target + ' (' + p1Region + ')') : (p2Industry + ' — ' + clientOrg);
+        const addonText = addonChecked ? dict.addonYesText : dict.addonNoText;
+
+        document.getElementById('confName').textContent = clientName;
+        document.getElementById('confMessage').textContent = dict.confMsgPrefix + ' ' + clientEmail + ' ' + dict.confMsgSuffix;
+        document.getElementById('confRef').textContent = refCode;
+        document.getElementById('confPkg').textContent = selectedPkgLabel;
+        document.getElementById('confScope').textContent = scopeText;
+        document.getElementById('confAddon').textContent = addonText;
+
+        lastSummaryText = [
+          'Axiom Risk & Compliance',
+          dict.confRefLabel + ': ' + refCode,
+          dict.confPkgLabel + ': ' + selectedPkgLabel,
+          dict.confScopeLabel + ': ' + scopeText,
+          dict.confAddonLabel + ': ' + addonText,
+          clientName + ' (' + clientOrg + ') — ' + clientEmail
+        ].join('\n');
+
+        orderForm.classList.add('hidden');
+        orderConfirmation.classList.remove('hidden');
+      });
+
+      copySummaryBtn.addEventListener('click', function () {
+        if (!lastSummaryText) return;
+        const ta = document.createElement('textarea');
+        ta.value = lastSummaryText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          const orig = I18N[currentLang].btnCopySummary;
+          copySummaryBtn.textContent = I18N[currentLang].btnCopied;
+          setTimeout(function () {
+            copySummaryBtn.textContent = orig;
+          }, 2000);
+        } catch (err) {
+          // Fallback silently if copy blocked
+        }
+        document.body.removeChild(ta);
+      });
+
+      resetOrderBtn.addEventListener('click', function () {
+        orderForm.reset();
+        togglePillarFields();
+        formError.classList.add('hidden');
+        orderConfirmation.classList.add('hidden');
+        orderForm.classList.remove('hidden');
+      });
+
+      /* =====================================================================
+         9. INITIALIZE ON LOAD
+      ===================================================================== */
+      const hashLang = window.location.hash.replace('#', '').toLowerCase();
+      const initialLang = (hashLang === 'en' || hashLang === 'ar') ? hashLang : 'sv';
+      applyLanguage(initialLang, false);
+    })();
+  </script>
+</body>
+</html>
